@@ -1,0 +1,38 @@
+/* variables.css */
+:root {
+    /* Colores principales */
+    --negro-abisal: #050505;
+    --verde-espectral: #00FF88;
+    --verde-neon: #39FF14;
+    --rojo-sangre: #8b0000;
+    --marfil-antiguo: #e8e0c8;
+    --dorado-oculto: #b8860b;
+    --azul-petroleo: #1a3a4a;
+    --gris-tormenta: #4a5568;
+    
+    /* Overlays y fondos */
+    --overlay-oscuro: rgba(0, 0, 0, 0.75);
+    --overlay-sutil: rgba(0, 0, 0, 0.65);
+    --blur-standard: blur(10px);
+    --blur-suave: blur(5px);
+    
+    /* Bordes y radios */
+    --borde-glow: 1px solid rgba(0, 255, 136, 0.25);
+    --borde-glow-fuerte: 1px solid rgba(0, 255, 136, 0.5);
+    --radio-card: 24px;
+    --radio-input: 12px;
+    --radio-boton: 40px;
+    
+    /* Sombras */
+    --sombra-card: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --sombra-glow: 0 0 20px rgba(0, 255, 136, 0.1);
+    
+    /* Transiciones */
+    --transicion: all 0.3s ease;
+    --transicion-suave: all 0.5s ease;
+    
+    /* Tipografía */
+    --font-cinzel: 'Cinzel Decorative', serif;
+    --font-open: 'Open Sans', sans-serif;
+    --font-poppins: 'Poppins', sans-serif;
+}

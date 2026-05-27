@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Recuperar Acceso - Archivo MTE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background-image: url('imagenes/recover.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .recovery-ui {
+            position: absolute;
+            left: 780px;
+            top: 225px;
+            width: 370px;
+        }
+
+        .form-panel {
+            background: rgba(10, 15, 13, 0.3);
+            backdrop-filter: blur(4px);
+            border: none;
+            padding: 1rem;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 1.4rem;
+        }
+
+        .form-group::before {
+            content: "✉️";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.85rem;
+            opacity: 0.4;
+            color: #8b7a5c;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(10, 15, 13, 0.5);
+            border: 1px solid rgba(74, 107, 74, 0.3);
+            border-radius: 8px;
+            padding: 0.8rem 1rem 0.8rem 2rem;
+            color: #c4b89a;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6b8c5c;
+            background: rgba(10, 15, 13, 0.7);
+        }
+
+        button {
+            width: 100%;
+            background: rgba(10, 15, 13, 0.6);
+            border: 1px solid rgba(74, 107, 74, 0.4);
+            border-radius: 8px;
+            padding: 1.1rem;
+            color: #c4b89a;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: rgba(26, 42, 26, 0.7);
+            border-color: #6b8c5c;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .mensaje {
+            margin-top: 1.2rem;
+            padding: 0.8rem;
+            font-size: 0.75rem;
+            text-align: center;
+            display: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        .mensaje.exito { color: #9bc48a; }
+        .mensaje.error { color: #c9a03d; }
+
+        .btn-volver-acceso {
+            position: absolute;
+            bottom: 110px;
+            left: calc(50% + 280px);
+            transform: translateX(-50%);
+            background: rgba(10, 15, 13, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(74, 107, 74, 0.4);
+            border-radius: 30px;
+            padding: 0.6rem 1.5rem;
+            color: #c4b89a;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .btn-volver-acceso:hover {
+            background: rgba(26, 42, 26, 0.7);
+            border-color: #6b8c5c;
+            color: #c4b89a;
+        }
+
+        @media (max-width: 768px) {
+            .recovery-ui {
+                position: relative;
+                left: auto;
+                top: auto;
+                width: 90%;
+                margin: 0 auto;
+                padding-top: 60vh;
+            }
+            .btn-volver-acceso {
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 0.5rem 1.2rem;
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="recovery-ui">
+        <div class="form-panel">
+            <form id="recoverForm">
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="tu@correo.com" required>
+                </div>
+                <button type="submit" id="submitBtn">🜁 ENVIAR ENLACE DE RECUPERACIÓN</button>
+            </form>
+            <div id="mensaje" class="mensaje"></div>
+        </div>
+    </div>
+
+    <a href="acceso.html" class="btn-volver-acceso">← VOLVER AL ACCESO</a>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <script>
+        emailjs.init("KOoS6zwmc_1p4puD7");
+
+        const form = document.getElementById('recoverForm');
+        const emailInput = document.getElementById('email');
+        const submitBtn = document.getElementById('submitBtn');
+        const mensajeDiv = document.getElementById('mensaje');
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeDiv.textContent = texto;
+            mensajeDiv.className = `mensaje ${tipo}`;
+            mensajeDiv.style.display = 'block';
+            setTimeout(() => {
+                mensajeDiv.style.display = 'none';
+            }, 6000);
+        }
+
+        function generarCodigo() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = emailInput.value.trim();
+            if (!email) {
+                mostrarMensaje('Ingresa un correo válido', 'error');
+                return;
+            }
+
+            const codigo = generarCodigo();
+            const expiracion = Date.now() + 15 * 60 * 1000;
+            
+            localStorage.setItem('codigo_recuperacion_' + email, JSON.stringify({
+                codigo: codigo,
+                expira: expiracion
+            }));
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = '🜁 ENVIANDO...';
+
+            try {
+                const response = await emailjs.send(
+                    'service_kw7ff7n',
+                    'template_uokzayaRestable',
+                    {
+                        email: email,
+                        codigo: codigo
+                    }
+                );
+
+                console.log('Correo enviado:', response);
+                mostrarMensaje('📧 Código enviado a ' + email + '. Revisa tu bandeja (incluye spam). Expira en 15 minutos.', 'exito');
+                emailInput.value = '';
+                
+            } catch (error) {
+                console.error('Error al enviar:', error);
+                mostrarMensaje('❌ Error al enviar. Intenta de nuevo más tarde.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '🜁 ENVIAR ENLACE DE RECUPERACIÓN';
+            }
+        });
+    </script>
+</body>
+</html>

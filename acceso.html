@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Archivo MTE</title>
+    <link rel="icon" type="image/png" href="imagenes/simbolo-ritual.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #020506;
+            font-family: 'Open Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('imagenes/monolito.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+            z-index: -2;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse, transparent 30%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: -1;
+        }
+        .card-acceso {
+            background: rgba(8, 15, 18, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 { font-family: 'Cinzel Decorative', serif; color: #00FF88; margin-bottom: 0.5rem; font-size: 1.5rem; }
+        .subtitulo { font-size: 0.75rem; color: #a0c0a0; margin-bottom: 1.5rem; }
+        .input-mte {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(0,255,136,0.3);
+            border-radius: 8px;
+            color: #e8e0c8;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .input-mte:focus {
+            outline: none;
+            border-color: #00FF88;
+        }
+        .btn-mte-primary {
+            background: linear-gradient(135deg, rgba(0,255,136,0.15), rgba(0,255,136,0.05));
+            border: 1px solid rgba(0,255,136,0.5);
+            color: #00FF88;
+            padding: 0.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .btn-mte-primary:hover {
+            background: rgba(0,255,136,0.15);
+            border-color: #00FF88;
+        }
+        .btn-mte-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .error {
+            color: #ff8888;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            display: none;
+        }
+        .recover-link {
+            margin-top: 12px;
+            display: none;
+        }
+        .recover-link a {
+            color: #00FF88;
+            text-decoration: none;
+            font-size: 0.75rem;
+        }
+        .recover-link a:hover {
+            text-decoration: underline;
+        }
+        .volver {
+            margin-top: 1rem;
+        }
+        .volver a {
+            color: #00FF88;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        .volver a:hover {
+            text-decoration: underline;
+        }
+        .intento-text {
+            margin-top: 0.5rem;
+            font-size: 0.65rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-acceso">
+        <h1>🜁 INICIAR SESIÓN</h1>
+        <div class="subtitulo">Ingresa tus datos para acceder al Archivo</div>
+
+        <form id="loginForm">
+            <input type="email" id="email" class="input-mte" placeholder="Correo electrónico" required autocomplete="off">
+            <input type="password" id="password" class="input-mte" placeholder="Contraseña" required>
+            <button type="submit" id="submitBtn" class="btn-mte-primary">🔓 INGRESAR</button>
+            <div id="errorMsg" class="error"></div>
+            <div id="recoverLink" class="recover-link">
+                <a href="recover.html">🔗 ¿Olvidaste tu contraseña?</a>
+            </div>
+            <div id="intentoDisplay" class="intento-text"></div>
+        </form>
+
+        <div class="volver">
+            <a href="index.html">← Volver al inicio</a>
+        </div>
+    </div>
+
+    <script src="js/control.js"></script>
+    <script>
+        (function() {
+            document.addEventListener('DOMContentLoaded', function() {
+                const form = document.getElementById('loginForm');
+                const emailInput = document.getElementById('email');
+                const passwordInput = document.getElementById('password');
+                const submitBtn = document.getElementById('submitBtn');
+                const errorDiv = document.getElementById('errorMsg');
+                const recoverDiv = document.getElementById('recoverLink');
+                const intentoDisplay = document.getElementById('intentoDisplay');
+
+                function actualizarUI() {
+                    if (estaBloqueado()) {
+                        submitBtn.disabled = true;
+                        errorDiv.style.display = 'block';
+                        errorDiv.innerHTML = '🔒 Demasiados intentos. Espera 5 minutos.';
+                        intentoDisplay.innerHTML = '🔒 Cuenta temporalmente bloqueada.';
+                        recoverDiv.style.display = 'block';
+                    } else {
+                        submitBtn.disabled = false;
+                        const intentos = obtenerIntentosFallidos();
+                        if (intentos > 0) {
+                            intentoDisplay.innerHTML = `⚠️ Intentos fallidos: ${intentos} / 3`;
+                        } else {
+                            intentoDisplay.innerHTML = '';
+                        }
+                        if (errorDiv.style.display === 'block') {
+                            errorDiv.style.display = 'none';
+                        }
+                    }
+                }
+
+                actualizarUI();
+
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    if (estaBloqueado()) {
+                        actualizarUI();
+                        return;
+                    }
+
+                    const email = emailInput.value.trim();
+                    const password = passwordInput.value;
+
+                    if (!email || !password) {
+                        errorDiv.style.display = 'block';
+                        errorDiv.innerHTML = '❌ Completa todos los campos';
+                        return;
+                    }
+
+                    if (iniciarSesion(email, password)) {
+                        window.location.href = 'archivo.html';
+                    } else {
+                        const intentos = obtenerIntentosFallidos();
+                        errorDiv.style.display = 'block';
+                        errorDiv.innerHTML = `❌ Correo o contraseña incorrectos (Intento ${intentos}/3)`;
+                        intentoDisplay.innerHTML = `⚠️ Intentos fallidos: ${intentos} / 3`;
+
+                        if (estaBloqueado()) {
+                            recoverDiv.style.display = 'block';
+                            errorDiv.innerHTML = '❌ Demasiados intentos fallidos. Usa el enlace de recuperación.';
+                            submitBtn.disabled = true;
+                            intentoDisplay.innerHTML = '🔒 Cuenta temporalmente bloqueada.';
+                        } else {
+                            if (intentos >= 3) {
+                                recoverDiv.style.display = 'block';
+                            }
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

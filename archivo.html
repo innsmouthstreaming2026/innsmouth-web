@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Área Privada - Archivo MTE</title>
+    <link rel="icon" type="image/png" href="imagenes/simbolo-ritual.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #020506;
+            font-family: 'Open Sans', sans-serif;
+            color: #e8e0c8;
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('imagenes/banner.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: -2;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse, transparent 30%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: -1;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        .header h1 {
+            font-family: 'Cinzel Decorative', serif;
+            color: #00FF88;
+            font-size: 1.5rem;
+        }
+        .btn-cerrar {
+            background: rgba(122, 0, 25, 0.8);
+            color: white;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-cerrar:hover {
+            background: #00FF88;
+            color: black;
+        }
+        .datos-usuario {
+            background: rgba(8, 15, 18, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        .clave-mte {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: #00FF88;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+        }
+        .catalogo h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.8rem;
+            color: #00FF88;
+            margin: 2rem 0 1.5rem 0;
+            text-align: center;
+        }
+        .peliculas-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .pelicula-card {
+            background: rgba(10, 26, 26, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 1rem;
+            width: 200px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+        }
+        .pelicula-card:hover {
+            transform: translateY(-5px);
+            border-color: #00FF88;
+        }
+        .pelicula-card i {
+            font-size: 2.5rem;
+            color: #00FF88;
+            margin-bottom: 0.5rem;
+        }
+        .pelicula-card h3 {
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+            color: #e8e0c8;
+        }
+        .pelicula-card .anio {
+            font-size: 0.7rem;
+            color: #00FF88;
+            opacity: 0.7;
+        }
+        .menu-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .menu-links a {
+            color: #00FF88;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 40px;
+            transition: all 0.3s ease;
+        }
+        .menu-links a:hover {
+            background: rgba(0, 255, 136, 0.1);
+        }
+        @media (max-width: 768px) {
+            .pelicula-card { width: 160px; }
+            .pelicula-card i { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🜁 ARCHIVO PRIVADO MTE</h1>
+            <button id="cerrarSesionBtn" class="btn-cerrar">🚪 CERRAR SESIÓN</button>
+        </div>
+
+        <div class="datos-usuario" id="datosUsuario">
+            <p>🌊 Cargando tus datos...</p>
+        </div>
+
+        <div class="catalogo">
+            <h2>🎬 H.P. LOVECRAFT Y HORROR CÓSMICO</h2>
+            <div class="peliculas-grid">
+                <div class="pelicula-card"><i class="fas fa-skull"></i><h3>El Príncipe de las Tinieblas</h3><p class="anio">1987</p></div>
+                <div class="pelicula-card"><i class="fas fa-mask"></i><h3>En La Boca Del Miedo</h3><p class="anio">1995</p></div>
+                <div class="pelicula-card"><i class="fas fa-space-shuttle"></i><h3>Event Horizon: La Nave De La Muerte</h3><p class="anio">1997</p></div>
+                <div class="pelicula-card"><i class="fas fa-ghost"></i><h3>Fantasmas</h3><p class="anio">1998</p></div>
+                <div class="pelicula-card"><i class="fas fa-tentacle"></i><h3>Dagón</h3><p class="anio">2001</p></div>
+                <div class="pelicula-card"><i class="fas fa-book-dead"></i><h3>La llamada de Cthulhu</h3><p class="anio">2005</p></div>
+                <div class="pelicula-card"><i class="fas fa-whisper"></i><h3>The Whisperer in Darkness</h3><p class="anio">2011</p></div>
+                <div class="pelicula-card"><i class="fas fa-circle"></i><h3>El vacío</h3><p class="anio">2016</p></div>
+                <div class="pelicula-card"><i class="fas fa-cat"></i><h3>Housewife</h3><p class="anio">2017</p></div>
+                <div class="pelicula-card"><i class="fas fa-music"></i><h3>Mandy</h3><p class="anio">2018</p></div>
+                <div class="pelicula-card"><i class="fas fa-water"></i><h3>El color que cayó del cielo</h3><p class="anio">2020</p></div>
+                <div class="pelicula-card"><i class="fas fa-home"></i><h3>La casa oscura</h3><p class="anio">2021</p></div>
+                <div class="pelicula-card"><i class="fas fa-calendar-alt"></i><h3>Temporada Siniestra</h3><p class="anio">2022</p></div>
+                <div class="pelicula-card"><i class="fas fa-snowflake"></i><h3>Freeze</h3><p class="anio">2022</p></div>
+                <div class="pelicula-card"><i class="fas fa-dragon"></i><h3>Hell Hole</h3><p class="anio">2024</p></div>
+                <div class="pelicula-card"><i class="fas fa-dimension"></i><h3>Hostile Dimensions</h3><p class="anio">2024</p></div>
+                <div class="pelicula-card"><i class="fas fa-moon"></i><h3>Until Dawn: Noche de terror</h3><p class="anio">2025</p></div>
+            </div>
+        </div>
+
+        <div class="menu-links">
+            <a href="peticiones.html">📦 CAJA DE PETICIONES</a>
+            <a href="paquetes.html">📦 VER PLANES</a>
+            <a href="index.html">🏠 INICIO</a>
+        </div>
+    </div>
+
+    <script src="js/control.js"></script>
+    <script>
+        protegerRuta();
+        
+        const usuario = obtenerUsuarioActual();
+        const datosDiv = document.getElementById('datosUsuario');
+        
+        if (usuario) {
+            datosDiv.innerHTML = `
+                <p>🐙 <strong>${usuario.nombre || 'Iniciado'}</strong></p>
+                <p>📧 ${usuario.email}</p>
+                <p>🔑 Clave MTE: <span class="clave-mte">${usuario.clave || 'No disponible'}</span></p>
+                <p>📅 Miembro desde: ${new Date(usuario.fecha_registro).toLocaleDateString()}</p>
+            `;
+        } else {
+            datosDiv.innerHTML = `<p>🌊 No se pudieron cargar tus datos.</p>`;
+        }
+        
+        document.getElementById('cerrarSesionBtn').addEventListener('click', () => {
+            cerrarSesion();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

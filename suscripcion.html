@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Registro - Archivo MTE</title>
+    <link rel="icon" type="image/png" href="imagenes/simbolo-ritual.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- CSS GLOBAL MTE -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/botones.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        /* Estilos específicos de suscripcion.html */
+        body {
+            background-image: url('imagenes/monolito.png');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .card-registro {
+            background: rgba(8, 15, 18, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 24px;
+            padding: 35px 30px;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.1);
+        }
+        
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            text-align: center;
+            color: #00FF88;
+            margin-bottom: 8px;
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+        }
+        
+        .subtitulo {
+            text-align: center;
+            color: #a0d0c0;
+            font-size: 0.8rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .aviso {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #6a8a7a;
+            margin-top: 20px;
+            border-top: 1px solid rgba(0, 255, 136, 0.15);
+            padding-top: 15px;
+        }
+        
+        .loading {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #00FF88;
+            display: none;
+        }
+        
+        .btn-volver {
+            background: transparent;
+            border: 1px solid var(--verde-espectral);
+            color: var(--verde-espectral);
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            margin-top: 1rem;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn-volver:hover {
+            background: var(--verde-espectral);
+            color: var(--negro-abisal);
+        }
+        
+        @media (max-width: 550px) {
+            .card-registro { padding: 25px 20px; }
+            h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card-registro">
+            <h1>🜁 COMPLETA TU REGISTRO 🜁</h1>
+            <div class="subtitulo">"Solo aquellos que aceptan lo desconocido pueden acceder"</div>
+
+            <form id="formRegistro">
+                <div class="form-group">
+                    <label class="label-mte">🌊 NOMBRE COMPLETO</label>
+                    <input type="text" id="nombre" class="input-mte" required placeholder="Tu nombre real">
+                </div>
+                <div class="form-group">
+                    <label class="label-mte">📧 CORREO ELECTRÓNICO</label>
+                    <input type="email" id="email" class="input-mte" required placeholder="Recibirás tu clave aquí">
+                </div>
+                <div class="form-group">
+                    <label class="label-mte">🔐 CONTRASEÑA</label>
+                    <input type="password" id="contrasena" class="input-mte" required placeholder="Crea una contraseña segura">
+                </div>
+                <button type="submit" class="btn-mte btn-mte-primary">🔓 COMPLETAR SUSCRIPCIÓN</button>
+                <div class="aviso">Sin renovación automática. Pago seguro vía PayPal o Gumroad.</div>
+            </form>
+            <div id="loading" class="loading">🌀 Procesando invocación...</div>
+            <div id="error" class="error"></div>
+            <a href="index.html" class="btn-volver">← VOLVER AL INICIO</a>
+        </div>
+    </div>
+
+    <!-- JS GLOBAL MTE -->
+    <script src="js/sesiones.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Función para generar clave MTE (si no está en sesiones.js)
+        function generarClaveMTE() {
+            const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+            const numeros = Math.floor(Math.random() * 10000);
+            const letra1 = letras.charAt(Math.floor(Math.random() * letras.length));
+            const letra2 = letras.charAt(Math.floor(Math.random() * letras.length));
+            return `MTE-${letra1}${letra2}${numeros.toString().padStart(4, '0')}`;
+        }
+
+        document.getElementById('formRegistro').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const contrasena = document.getElementById('contrasena').value;
+            const errorDiv = document.getElementById('error');
+            const loadingDiv = document.getElementById('loading');
+
+            // Limpiar errores previos
+            errorDiv.style.display = 'none';
+            errorDiv.innerText = '';
+
+            if (!nombre || !email || !contrasena) {
+                errorDiv.innerText = "❌ Todos los campos son obligatorios";
+                errorDiv.style.display = "block";
+                return;
+            }
+
+            if (contrasena.length < 4) {
+                errorDiv.innerText = "❌ La contraseña debe tener al menos 4 caracteres";
+                errorDiv.style.display = "block";
+                return;
+            }
+
+            loadingDiv.style.display = "block";
+
+            setTimeout(() => {
+                const clave = generarClaveMTE();
+                
+                const usuario = {
+                    nombre: nombre,
+                    email: email,
+                    contrasena: contrasena,
+                    clave: clave,
+                    fecha_registro: new Date().toISOString()
+                };
+                
+                let usuarios = JSON.parse(localStorage.getItem('usuarios_mte') || '[]');
+                usuarios.push(usuario);
+                localStorage.setItem('usuarios_mte', JSON.stringify(usuarios));
+                localStorage.setItem('sesion_activa', JSON.stringify(usuario));
+                
+                loadingDiv.style.display = "none";
+                
+                // Redirige a gracias.html
+                window.location.href = 'gracias.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

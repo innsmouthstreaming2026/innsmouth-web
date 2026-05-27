@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Archivo MTE - Caja de peticiones</title>
+    <link rel="icon" type="image/png" href="imagenes/simbolo-ritual.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@300;400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #050505;
+            font-family: 'Open Sans', sans-serif;
+            color: #e8e0c8;
+            min-height: 100vh;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url('imagenes/oscuridad2.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.45;
+            z-index: -2;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 25%, rgba(0,0,0,0.92) 100%);
+            z-index: -1;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.2rem, 2vw, 2rem);
+            color: #00FF88;
+            letter-spacing: 0.15em;
+            text-shadow: 0 0 10px #00FF88, 0 0 20px rgba(0,255,136,0.35);
+        }
+        .btn-volver {
+            background: rgba(0,255,136,0.08);
+            border: 1px solid rgba(0,255,136,0.4);
+            color: #00FF88;
+            padding: 0.7rem 1.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.75rem;
+            transition: 0.3s;
+        }
+        .btn-volver:hover {
+            background: #00FF88;
+            color: black;
+        }
+        .form-card {
+            width: min(850px, 100%);
+            margin: 0 auto 3rem auto;
+            background: linear-gradient(180deg, rgba(10,10,10,0.82), rgba(5,5,5,0.92));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 0 40px rgba(0,0,0,0.7);
+        }
+        .form-card h2 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            color: #D4AF37;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .subtitulo {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: #A8A8A8;
+            margin-bottom: 2rem;
+        }
+        .campo {
+            margin-bottom: 1.5rem;
+        }
+        .campo label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.75rem;
+            color: #00FF88;
+        }
+        .opcional {
+            color: #ff5555;
+            font-size: 0.7rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.55);
+            border: 1px solid rgba(0,255,136,0.18);
+            border-radius: 16px;
+            padding: 0.95rem 1rem;
+            color: #e8e0c8;
+            font-size: 0.95rem;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00FF88;
+        }
+        .btn-enviar {
+            width: 100%;
+            background: linear-gradient(135deg, #00FF88, #00a86b);
+            border: none;
+            border-radius: 60px;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .btn-enviar:hover {
+            transform: scale(1.02);
+            background: #D4AF37;
+            color: black;
+        }
+        .aviso {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 1rem;
+            color: #888;
+        }
+        .mensaje-confirmacion {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .mensaje-confirmacion.success {
+            display: block;
+            background: rgba(0,255,136,0.08);
+            border: 1px solid rgba(0,255,136,0.3);
+            color: #00FF88;
+        }
+        .imagen-reglas {
+            width: 100%;
+            margin-top: 3rem;
+        }
+        .imagen-reglas img {
+            width: 100%;
+            border-radius: 30px;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 2rem 1rem; }
+            .form-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>?? CAJA DE PETICIONES</h1>
+        <a href="index.html" class="btn-volver">¡ö VOLVER AL ARCHIVO</a>
+    </div>
+
+    <div class="form-card">
+        <h2>?? INVOCA UNA PELICULA</h2>
+        <div class="subtitulo">?Que obra del horror crees que falta en el Archivo?</div>
+
+        <form id="formPeticion">
+            <div class="campo">
+                <label>?? TU NOMBRE <span class="opcional">(opcional)</span></label>
+                <input type="text" id="nombre" placeholder="Ej: Guardian del Archivo">
+            </div>
+            <div class="campo">
+                <label>?? TITULO DE LA PELICULA <span style="color:#ff5555;">*</span></label>
+                <input type="text" id="titulo" required placeholder="Ej: El color que cayo del cielo">
+            </div>
+            <div class="campo">
+                <label>?? ANO <span class="opcional">(opcional)</span></label>
+                <input type="number" id="anio" placeholder="Ej: 1973">
+            </div>
+            <div class="campo">
+                <label>?? GENERO</label>
+                <select id="genero">
+                    <option value="">Selecciona un genero</option>
+                    <option value="Terror Cosmico">Terror Cosmico</option>
+                    <option value="Slasher">Slasher</option>
+                    <option value="Terror Psicologico">Terror Psicologico</option>
+                    <option value="Body Horror">Body Horror</option>
+                    <option value="Zombis">Zombis</option>
+                    <option value="Vampiros">Vampiros</option>
+                    <option value="Fantasmas">Fantasmas</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label>?? COMENTARIO ADICIONAL</label>
+                <textarea id="comentario" rows="3" placeholder="?Por que deberia estar en el Archivo?"></textarea>
+            </div>
+            <button type="submit" class="btn-enviar">?? ENVIAR PETICION</button>
+            <div class="aviso">?? El Archivo ignora las faltas de respeto.</div>
+        </form>
+        <div id="mensaje" class="mensaje-confirmacion"></div>
+    </div>
+
+    <div class="imagen-reglas">
+        <img src="imagenes/regla.png" alt="Reglas del Archivo">
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('formPeticion');
+    const mensajeDiv = document.getElementById('mensaje');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const titulo = document.getElementById('titulo').value.trim();
+
+        if (titulo === '') {
+            mensajeDiv.innerHTML = '? Por favor, ingresa el titulo de la pelicula.';
+            mensajeDiv.className = 'mensaje-confirmacion';
+            mensajeDiv.style.display = 'block';
+            setTimeout(() => mensajeDiv.style.display = 'none', 4000);
+            return;
+        }
+
+        const nombre = document.getElementById('nombre').value.trim() || 'Anonimo';
+        mensajeDiv.innerHTML = `?? Peticion enviada al Archivo ??<br><br>Gracias ${nombre}, tu invocacion sera evaluada por los Antiguos.`;
+        mensajeDiv.className = 'mensaje-confirmacion success';
+        mensajeDiv.style.display = 'block';
+        form.reset();
+        setTimeout(() => mensajeDiv.style.display = 'none', 5000);
+    });
+</script>
+</body>
+</html>

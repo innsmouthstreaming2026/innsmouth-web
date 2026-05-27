@@ -1,0 +1,86 @@
+/* responsive.css */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .menu-archivo ul {
+        gap: 1rem;
+    }
+    
+    .menu-archivo .menu-item {
+        font-size: 0.8rem;
+    }
+    
+    .card-mte-premium {
+        width: 100%;
+        max-width: 320px;
+        min-height: 560px;
+    }
+    
+    .card-mte-premium img {
+        max-width: 260px;
+        max-height: 360px;
+    }
+    
+    .faqs, .expedientes, .culto, .quienes-somos, .agradecimiento {
+        padding: 2rem 1rem;
+    }
+    
+    .chatbot {
+        width: 300px;
+        right: 10px;
+        bottom: 10px;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .trust-badge {
+        gap: 0.8rem;
+    }
+    
+    .sound-btn {
+        font-size: 10px;
+        padding: 8px 14px;
+    }
+    
+    #soundMain {
+        left: 70px;
+        bottom: 20px;
+    }
+    
+    #soundTrack {
+        left: 220px;
+        bottom: 20px;
+    }
+    
+    .card-mte {
+        padding: 1.5rem;
+    }
+    
+    .btn-mte {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .fondo-decorativo {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .card-mte {
+        padding: 1rem;
+    }
+}

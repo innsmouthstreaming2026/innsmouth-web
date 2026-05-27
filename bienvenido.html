@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bienvenido - Archivo MTE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #020506;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('imagenes/profundos.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.5;
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5) 0%, rgba(2, 5, 6, 0.85) 100%);
+            z-index: -1;
+        }
+
+        .pluto-grid {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* CINTAS - GLOW MÁS NOTABLE */
+        .cinta-superior, .cinta-inferior {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.6rem 0;
+            margin: 1rem 0;
+            white-space: nowrap;
+            border-top: 1px solid rgba(0, 255, 136, 0.4);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.4);
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.15);
+        }
+
+        .cinta-contenido {
+            display: inline-block;
+            animation: cintaMovimiento 25s linear infinite;
+            font-size: 0.85rem;
+            font-family: 'Cinzel Decorative', serif;
+            letter-spacing: 1px;
+        }
+
+        .cinta-inferior .cinta-contenido {
+            animation: cintaMovimientoInverso 25s linear infinite;
+        }
+
+        .cinta-contenido span {
+            margin-right: 2rem;
+            color: #4a6b4a;
+            transition: color 0.2s ease;
+        }
+
+        .cinta-contenido span:hover {
+            color: #00FF88;
+        }
+
+        .cinta-contenido span::before {
+            content: "🜁";
+            color: #00FF88;
+            margin-right: 0.3rem;
+            text-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
+        }
+
+        @keyframes cintaMovimiento {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes cintaMovimientoInverso {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* RECTÁNGULO - GLOW BAJO */
+        .rectangulo {
+            background: rgba(10, 15, 13, 0.75);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 680px;
+            width: 90%;
+            text-align: center;
+            margin: 1.5rem auto;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.1);
+            animation: rectPulse 4s infinite alternate;
+        }
+
+        @keyframes rectPulse {
+            0% {
+                border-color: rgba(0, 255, 136, 0.15);
+                box-shadow: 0 0 5px rgba(0, 255, 136, 0.05);
+            }
+            100% {
+                border-color: rgba(0, 255, 136, 0.5);
+                box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            }
+        }
+
+        /* LOGO - GLOW FUERTE */
+        .logo {
+            max-width: 170px;
+            width: 100%;
+            margin: 0 auto 1.2rem auto;
+            display: block;
+            animation: logoPulse 5s infinite alternate;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 136, 0.4));
+        }
+
+        @keyframes logoPulse {
+            0% {
+                filter: drop-shadow(0 0 3px rgba(0, 255, 136, 0.2));
+            }
+            100% {
+                filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.7));
+            }
+        }
+
+        .tagline-line1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #c9a03d;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .tagline-line2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #aa4a4a;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+        }
+
+        .puntos-clave {
+            margin: 1.5rem 0;
+        }
+
+        .punto {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: #8ba88a;
+            margin-bottom: 0.7rem;
+            letter-spacing: 0.3px;
+        }
+
+        .punto::before {
+            content: "🜁";
+            color: #00FF88;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+            text-shadow: 0 0 3px rgba(0, 255, 136, 0.4);
+        }
+
+        /* BOTÓN */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid rgba(0, 255, 136, 0.6);
+            border-radius: 40px;
+            padding: 0.8rem 2rem;
+            color: #00FF88;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.8rem;
+            letter-spacing: 1px;
+            animation: btnPulse 2.5s infinite alternate;
+            box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+        }
+
+        @keyframes btnPulse {
+            0% {
+                border-color: rgba(0, 255, 136, 0.4);
+                box-shadow: 0 0 5px rgba(0, 255, 136, 0.1);
+                text-shadow: 0 0 2px rgba(0, 255, 136, 0.1);
+            }
+            100% {
+                border-color: rgba(0, 255, 136, 0.9);
+                box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+                text-shadow: 0 0 4px rgba(0, 255, 136, 0.4);
+            }
+        }
+
+        .btn:hover {
+            background: rgba(0, 255, 136, 0.15);
+            transform: scale(1.02);
+            animation: none;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+        }
+
+        .link {
+            display: block;
+            margin-top: 1rem;
+            color: #777;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .link:hover {
+            color: #00FF88;
+        }
+
+        .advertencia {
+            margin-top: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.65rem;
+            color: #5a6a5a;
+            border-top: 1px solid rgba(0, 255, 136, 0.15);
+            padding-top: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .pluto-grid {
+                padding: 1rem;
+            }
+            .cinta-contenido {
+                font-size: 0.65rem;
+            }
+            .rectangulo {
+                padding: 1.5rem;
+            }
+            .logo {
+                max-width: 120px;
+            }
+            .tagline-line1 {
+                font-size: 1.5rem;
+            }
+            .tagline-line2 {
+                font-size: 1rem;
+            }
+            .punto {
+                font-size: 0.75rem;
+            }
+            .btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .rectangulo {
+                max-width: 780px;
+                padding: 2.5rem;
+            }
+            .logo {
+                max-width: 220px;
+            }
+            .tagline-line1 {
+                font-size: 3rem;
+            }
+            .tagline-line2 {
+                font-size: 1.8rem;
+            }
+            .punto {
+                font-size: 1rem;
+            }
+            .btn {
+                font-size: 1.1rem;
+                padding: 0.9rem 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pluto-grid">
+        <div class="cinta-superior">
+            <div class="cinta-contenido">
+                <span> ALIEN (1979)</span><span> THE THING (1982)</span>
+                <span> EVENT HORIZON (1997)</span><span> ANNIHILATION (2018)</span>
+                <span> THE VOID (2016)</span><span> DAGON (2001)</span>
+                <span> THE LIGHTHOUSE (2019)</span><span> IN THE MOUTH OF MADNESS</span>
+                <span> ALIEN (1979)</span><span> THE THING (1982)</span>
+                <span> EVENT HORIZON (1997)</span><span> ANNIHILATION (2018)</span>
+                <span> THE VOID (2016)</span><span> DAGON (2001)</span>
+                <span> THE LIGHTHOUSE (2019)</span><span> IN THE MOUTH OF MADNESS</span>
+            </div>
+        </div>
+
+        <div class="rectangulo">
+            <img src="imagenes/logo3.png" alt="Logo Innsmouth Streaming" class="logo">
+            <div class="tagline-line1">Horror cósmico sin límites.</div>
+            <div class="tagline-line2">El misterio más profundo te espera.</div>
+            <div class="puntos-clave">
+                <div class="punto"> Contenido prohibido desde las profundidades</div>
+                <div class="punto"> Registros extraídos de fuentes no autorizadas</div>
+                <div class="punto"> Testimonios preservados de eventos imposibles</div>
+            </div>
+            <a href="presentacion.html" class="btn">🔓 ENTRA SI TE ATREVES</a>
+            <a href="index.html" class="link">← Lo haré más tarde</a>
+            <div class="advertencia">🜁 No todo lo que yace en las profundidades debe ser visto por ojos humanos</div>
+        </div>
+
+        <div class="cinta-inferior">
+            <div class="cinta-contenido">
+                <span> THE CALL OF CTHULHU</span><span> SHADOW OVER INNSMOUTH</span>
+                <span> AT THE MOUNTAINS OF MADNESS</span><span> THE DUNWICH HORROR</span>
+                <span> THE COLOUR OUT OF SPACE</span><span> THE WHISPERER IN DARKNESS</span>
+                <span> THE SHADOW OUT OF TIME</span><span> NECRONOMICON</span>
+                <span> THE CALL OF CTHULHU</span><span> SHADOW OVER INNSMOUTH</span>
+                <span> AT THE MOUNTAINS OF MADNESS</span><span> THE DUNWICH HORROR</span>
+                <span> THE COLOUR OUT OF SPACE</span><span> THE WHISPERER IN DARKNESS</span>
+                <span> THE SHADOW OUT OF TIME</span><span> NECRONOMICON</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

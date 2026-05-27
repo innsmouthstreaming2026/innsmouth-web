@@ -1,0 +1,38 @@
+/* formularios.css */
+.input-mte {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: var(--radio-input);
+    color: var(--marfil-antiguo);
+    font-family: var(--font-open);
+    font-size: 0.9rem;
+    transition: var(--transicion);
+}
+
+.input-mte:focus {
+    outline: none;
+    border-color: var(--verde-espectral);
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
+}
+
+.label-mte {
+    display: block;
+    margin-bottom: 6px;
+    color: #d7fff5;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.error {
+    color: #ff8888;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    display: none;
+}

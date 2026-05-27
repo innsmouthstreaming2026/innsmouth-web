@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivo MTE - Iniciando sistema...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #020506;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel Decorative', serif;
+            color: #00FF88;
+            position: relative;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('imagenes/profundos.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        .loader {
+            text-align: center;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; text-shadow: 0 0 0px #00FF88; }
+            50% { opacity: 1; text-shadow: 0 0 10px #00FF88; }
+        }
+        .version {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.6rem;
+            color: #2a4a2a;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="loader">
+        🜁 INICIANDO SISTEMA MTE 🜁<br>
+        <span style="font-size: 0.7rem; letter-spacing: 2px;">CARGANDO ARCHIVO...</span>
+    </div>
+    <div class="version">MTE v1.0</div>
+
+    <script>
+        // ============================================================
+        // MOTOR DE ARRANQUE MEJORADO - ARCHIVO MTE
+        // ============================================================
+        
+        (function() {
+            // 1. Detectar dispositivo
+            function detectarDispositivo() {
+                const ua = navigator.userAgent;
+                if (/(tablet|ipad|playbook|silk)|(android(?!.*mobile))/i.test(ua)) {
+                    return 'tablet';
+                }
+                if (/Mobile|iP(hone|od)|Android|BlackBerry|IEMobile|Silk/i.test(ua)) {
+                    return 'movil';
+                }
+                return 'pc';
+            }
+
+            // 2. Detectar si es la primera visita
+            const yaVisito = localStorage.getItem('mte_visitante') === 'true';
+            const dispositivo = detectarDispositivo();
+            
+            // 3. Decidir destino
+            let destino = '';
+            
+            if (dispositivo === 'pc') {
+                // PC: experiencia completa (splash + intro)
+                destino = yaVisito ? 'menu.html' : 'entrada.html';
+            } else if (dispositivo === 'tablet') {
+                // Tablet: experiencia completa también (pantalla grande)
+                destino = yaVisito ? 'menu.html' : 'entrada.html';
+            } else {
+                // Móvil: directo al menú (sin intro larga)
+                destino = 'menu.html';
+            }
+            
+            // 4. Guardar que ya visitó (si es primera vez y va a la intro)
+            if (!yaVisito && destino !== 'menu.html') {
+                localStorage.setItem('mte_visitante', 'true');
+            }
+            
+            // 5. Redirigir con un pequeño retraso
+            setTimeout(() => {
+                window.location.href = destino;
+            }, 1200);
+        })();
+    </script>
+</body>
+</html>

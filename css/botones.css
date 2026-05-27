@@ -1,0 +1,50 @@
+/* botones.css */
+.btn-mte {
+    display: inline-block;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: var(--radio-boton);
+    transition: var(--transicion);
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-mte-primary {
+    background: linear-gradient(135deg, var(--verde-espectral), #00aa55);
+    color: var(--negro-abisal);
+    box-shadow: 0 0 10px var(--verde-espectral);
+}
+
+.btn-mte-primary:hover {
+    background: linear-gradient(135deg, var(--dorado-oculto), #8b6508);
+    color: white;
+    transform: scale(1.02);
+    box-shadow: 0 0 20px var(--verde-neon);
+}
+
+.btn-mte-secondary {
+    background-color: transparent;
+    color: var(--marfil-antiguo);
+    border: 2px solid var(--verde-espectral);
+}
+
+.btn-mte-secondary:hover {
+    background-color: var(--verde-espectral);
+    color: var(--negro-abisal);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--verde-espectral);
+}
+
+.btn-mte-cerrar {
+    background: var(--rojo-sangre);
+    color: white;
+}
+
+.btn-mte-cerrar:hover {
+    background: var(--verde-espectral);
+    color: var(--negro-abisal);
+}

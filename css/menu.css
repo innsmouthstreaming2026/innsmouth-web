@@ -1,0 +1,121 @@
+/* menu.css */
+.floating-menu {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1001;
+}
+
+.menu-button {
+    width: 50px;
+    height: 50px;
+    background: var(--verde-espectral);
+    color: var(--negro-abisal);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--verde-espectral);
+    transition: var(--transicion);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-button:hover {
+    transform: scale(1.05);
+    background: var(--dorado-oculto);
+    box-shadow: 0 0 25px var(--verde-neon);
+}
+
+.menu-content {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    background: rgba(5, 5, 5, 0.95);
+    backdrop-filter: var(--blur-standard);
+    border: var(--borde-glow);
+    border-radius: 15px;
+    padding: 10px;
+    min-width: 180px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--sombra-card);
+}
+
+.menu-content.show {
+    display: flex;
+}
+
+.menu-item {
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transicion);
+    font-family: var(--font-cinzel);
+    font-size: 0.8rem;
+    color: var(--verde-espectral);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.menu-item:hover {
+    background: rgba(0, 255, 136, 0.2);
+    transform: translateX(5px);
+}
+
+.menu-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.portal-status-item {
+    border-top: var(--borde-glow);
+    margin-top: 5px;
+    padding-top: 8px;
+}
+
+.menu-archivo {
+    position: relative;
+    z-index: 10;
+    padding: 1rem 2rem;
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: var(--blur-suave);
+    border-bottom: var(--borde-glow);
+    border-top: var(--borde-glow);
+}
+
+.menu-archivo ul {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.menu-archivo .menu-item {
+    font-family: var(--font-cinzel);
+    font-size: 1.1rem;
+    color: var(--marfil-antiguo);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    letter-spacing: 2px;
+    transition: var(--transicion);
+    display: inline-block;
+    animation: menuGlow 3s infinite alternate;
+    background: transparent;
+}
+
+.menu-archivo .menu-item:hover {
+    color: var(--verde-espectral);
+    text-shadow: 0 0 10px var(--verde-espectral);
+    transform: translateY(-2px);
+}
+
+@keyframes menuGlow {
+    0% { text-shadow: 0 0 2px var(--verde-espectral); }
+    100% { text-shadow: 0 0 8px var(--verde-espectral); }
+}

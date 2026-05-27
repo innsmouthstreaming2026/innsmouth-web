@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Archivo MTE - El hogar del horror cósmico</title>
+    <link rel="icon" type="image/png" href="imagenes/simbolo-ritual.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@300;400;600&family=Poppins:wght@400;500;600&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --negro-profundo: #020506;
+            --verde-ritual: #00d68f;
+            --verde-glow: rgba(0, 214, 143, 0.2);
+            --marfil-antiguo: #e8e0c8;
+            --dorado-oculto: #b8860b;
+            --azul-petroleo: #0a1a1a;
+            --gris-encaje: #4a5568;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--negro-profundo);
+            color: var(--marfil-antiguo);
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/ties/grain.png');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 999;
+            mix-blend-mode: overlay;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse, transparent 60%, rgba(0, 0, 0, 0.85) 100%);
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.03); } }
+        @keyframes fogMove { 0% { transform: translateX(-30%); } 100% { transform: translateX(0%); } }
+        @keyframes waterMove { 0% { opacity: 0.1; transform: translateY(0px); } 50% { opacity: 0.2; transform: translateY(-2px); } 100% { opacity: 0.1; transform: translateY(0px); } }
+        @keyframes waveDrift1 { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
+        @keyframes waveDrift2 { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        @keyframes dagonPulse { 0% { opacity: 0.08; transform: scale(1); } 50% { opacity: 0.2; transform: scale(1.04); } 100% { opacity: 0.08; transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes ritualGlow { 0% { filter: drop-shadow(0 0 2px var(--dorado-oculto)); } 50% { filter: drop-shadow(0 0 5px var(--dorado-oculto)); } 100% { filter: drop-shadow(0 0 2px var(--dorado-oculto)); } }
+        @keyframes drip { 0% { opacity: 0.15; transform: translateY(-3px); } 50% { opacity: 0.5; transform: translateY(2px); } 100% { opacity: 0.15; transform: translateY(-3px); } }
+        @keyframes pulseInvite { 0% { opacity: 0.3; text-shadow: 0 0 0px var(--verde-ritual); } 100% { opacity: 0.7; text-shadow: 0 0 4px var(--verde-ritual); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes respirarRitual {
+            0% { box-shadow: 0 0 5px rgba(0, 214, 143, 0.15); border-color: rgba(0, 214, 143, 0.35); }
+            50% { box-shadow: 0 0 20px rgba(0, 214, 143, 0.4); border-color: rgba(0, 214, 143, 0.7); }
+            100% { box-shadow: 0 0 5px rgba(0, 214, 143, 0.15); border-color: rgba(0, 214, 143, 0.35); }
+        }
+        @keyframes nieblaPortal {
+            0% { transform: translateX(-30%); }
+            100% { transform: translateX(0%); }
+        }
+        @keyframes textoPortal {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; letter-spacing: 12px; }
+            40% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; text-shadow: 0 0 30px rgba(0, 214, 143, 0.8); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; letter-spacing: 6px; }
+        }
+
+        .mobile-optimized .fog-layer, .mobile-optimized .wave-layer { animation: none !important; display: none; }
+        .hero h1 { white-space: normal; text-wrap: balance; word-break: break-word; }
+
+        /* ========== MENÚ FLOTANTE ========== */
+        .floating-menu { position: fixed; bottom: 20px; left: 20px; z-index: 1001; }
+        .menu-button { width: 40px; height: 40px; background: rgba(2, 5, 6, 0.6); backdrop-filter: blur(10px);
+            color: var(--verde-ritual); border: 1px solid rgba(0, 214, 143, 0.2); border-radius: 50%;
+            font-size: 1rem; cursor: pointer; transition: all 0.4s ease; display: flex; align-items: center;
+            justify-content: center; box-shadow: 0 0 8px rgba(0, 0, 0, 0.3); }
+        .menu-button:hover { transform: scale(1.02); border-color: rgba(0, 214, 143, 0.35); }
+        .menu-content { position: absolute; bottom: 50px; left: 0; background: rgba(2, 5, 6, 0.96);
+            backdrop-filter: blur(16px); border: 1px solid rgba(0, 214, 143, 0.15); border-radius: 14px;
+            padding: 10px; min-width: 190px; display: none; flex-direction: column; gap: 4px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
+        .menu-content.show { display: flex; }
+        .menu-item { padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;
+            font-family: 'Cinzel Decorative', serif; font-size: 0.7rem; color: var(--verde-ritual);
+            display: flex; align-items: center; gap: 10px; white-space: nowrap; letter-spacing: 1px; opacity: 0.8; }
+        .menu-item:hover { background: rgba(0, 214, 143, 0.08); transform: translateX(3px); opacity: 1; }
+        .menu-item i { width: 20px; text-align: center; font-size: 0.8rem; }
+        .menu-divider { border-top: 1px solid rgba(0, 214, 143, 0.1); margin: 5px 0; }
+
+        /* ========== HERO ========== */
+        .hero { position: relative; min-height: 100vh; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -5%; left: -5%; width: 110%; height: 110%;
+            background-image: url('imagenes/banner.png'); background-size: cover; background-position: center;
+            animation: slowZoom 35s ease-in-out infinite alternate; z-index: 0; opacity: 0.5; }
+        .fog-layer { position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+            background: repeating-linear-gradient(90deg, transparent, rgba(0, 214, 143, 0.03) 15%, transparent 30%, transparent 40%, rgba(0, 214, 143, 0.04) 50%, transparent 65%);
+            animation: fogMove 100s linear infinite; pointer-events: none; z-index: 1; filter: blur(45px); opacity: 0.1; }
+        .fog-layer:nth-child(2) { animation-direction: reverse; animation-duration: 130s; opacity: 0.07; }
+        .water-glow { position: absolute; bottom: 0; left: 0; width: 100%; height: 25%;
+            background: linear-gradient(180deg, transparent, rgba(0, 100, 150, 0.05) 20%, rgba(0, 214, 143, 0.03) 50%, rgba(0, 100, 150, 0.06) 80%, transparent);
+            pointer-events: none; z-index: 2; animation: waterMove 18s ease-in-out infinite; }
+        .wave-layer { position: absolute; bottom: 0; left: 0; width: 200%; height: 20%;
+            background: repeating-linear-gradient(90deg, transparent, rgba(0, 150, 200, 0.03) 20%, rgba(0, 214, 143, 0.02) 40%, transparent 60%);
+            pointer-events: none; z-index: 2; }
+        .wave-layer:nth-child(4) { animation: waveDrift1 80s linear infinite; opacity: 0.08; }
+        .wave-layer:nth-child(5) { bottom: 8%; height: 12%; animation: waveDrift2 120s linear infinite; opacity: 0.05; }
+        .ritual-symbol-hero { position: absolute; bottom: 5%; left: 5%; width: 70px; height: 70px;
+            background: radial-gradient(circle, var(--verde-ritual), transparent); opacity: 0.08;
+            pointer-events: none; z-index: 3; animation: ritualGlow 12s ease-in-out infinite; border-radius: 50%; }
+        .dagon-glow { position: absolute; bottom: 15%; right: 15%; width: 150px; height: 100px;
+            background: radial-gradient(ellipse, rgba(0, 214, 143, 0.1), transparent 70%);
+            animation: dagonPulse 12s ease-in-out infinite; pointer-events: none; z-index: 2; border-radius: 50%; filter: blur(35px); }
+        .lightning { position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 220, 0.2), rgba(0, 214, 143, 0.06));
+            pointer-events: none; z-index: 3; opacity: 0; transition: opacity 0.05s ease; }
+        .hero-content { position: relative; z-index: 4; max-width: 700px; margin: 0 auto; text-align: center;
+            padding: 2rem; background: rgba(2, 5, 6, 0.3); backdrop-filter: blur(4px); border-radius: 24px;
+            border: 1px solid rgba(0, 214, 143, 0.12); animation: fadeIn 1.8s ease-out;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hero-content.cerrado { max-height: 65px; padding: 0.4rem 2rem; overflow: hidden;
+            background: rgba(2, 5, 6, 0.15); backdrop-filter: blur(2px); border-color: rgba(0, 214, 143, 0.08); }
+        .hero-content.cerrado .brand-sub, .hero-content.cerrado h1, .hero-content.cerrado .hero-actions, .hero-content.cerrado .trust-badge { display: none; }
+        .invite-touch { display: none; font-size: 0.55rem; font-family: 'Cinzel Decorative', serif;
+            color: var(--verde-ritual); letter-spacing: 3px; margin-top: 4px; opacity: 0.4;
+            animation: pulseInvite 3s ease-in-out infinite alternate; }
+        .hero-content.cerrado .invite-touch { display: block; }
+        .hero-content.cerrado::after { content: ''; position: absolute; bottom: -2px; left: 10%; width: 80%;
+            height: 1px; background: linear-gradient(90deg, transparent, var(--verde-ritual), transparent);
+            border-radius: 2px; animation: drip 4s ease-in-out infinite; }
+        .btn-cortina { background: rgba(0, 214, 143, 0.08); color: var(--verde-ritual);
+            border: 1px solid rgba(0, 214, 143, 0.2); padding: 8px 20px; font-size: 0.8rem;
+            font-family: 'Cinzel Decorative', serif; font-weight: normal; cursor: pointer; border-radius: 40px;
+            margin: 0 auto; display: inline-flex; align-items: center; gap: 6px; transition: all 0.4s ease;
+            backdrop-filter: blur(4px); }
+        .btn-cortina:hover { background: rgba(0, 214, 143, 0.12); border-color: rgba(0, 214, 143, 0.3); transform: scale(1.01); }
+        .brand-sub { font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif; font-size: 0.75rem;
+            letter-spacing: 5px; color: var(--verde-ritual); opacity: 0.5; margin-bottom: 1rem; text-transform: uppercase; }
+        .hero h1 { font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif; font-size: 3.5rem;
+            color: var(--marfil-antiguo); text-shadow: 0 0 8px rgba(0, 214, 143, 0.2); margin-bottom: 1.2rem; line-height: 1.2; }
+        .hero h1 span { color: var(--dorado-oculto); font-size: 2rem; display: block; font-style: italic;
+            text-shadow: 0 0 6px rgba(184, 134, 11, 0.2); }
+        .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 1.5rem 0 1rem 0; }
+        .btn { display: inline-block; padding: 8px 24px; font-size: 0.85rem; font-weight: normal;
+            text-decoration: none; border-radius: 40px; transition: all 0.3s ease; font-family: 'Poppins', sans-serif;
+            font-weight: 400; cursor: pointer; letter-spacing: 0.5px; }
+        .btn-primary { background: rgba(0, 214, 143, 0.08); color: var(--verde-ritual);
+            border: 1px solid rgba(0, 214, 143, 0.25); backdrop-filter: blur(4px); }
+        .btn-primary:hover { background: rgba(0, 214, 143, 0.12); transform: scale(1.01); border-color: rgba(0, 214, 143, 0.4); }
+        .btn-secondary { background: rgba(2, 5, 6, 0.4); color: var(--marfil-antiguo);
+            border: 1px solid rgba(0, 214, 143, 0.15); backdrop-filter: blur(4px); }
+        .btn-secondary:hover { background: rgba(0, 214, 143, 0.06); color: var(--verde-ritual); transform: scale(1.01); }
+        .trust-badge { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; font-size: 0.65rem;
+            color: var(--gris-encaje); opacity: 0.5; margin-top: 0.8rem; font-family: 'Poppins', sans-serif; }
+        .trust-badge i { color: var(--verde-ritual); margin-right: 4px; opacity: 0.4; }
+
+        /* ========== MENÚ HORIZONTAL (SOLO DESKTOP) ========== */
+        .menu-archivo { position: sticky; top: 15px; z-index: 100; margin: 0 20px; padding: 0.4rem 1.2rem;
+            background: rgba(2, 5, 6, 0.5); backdrop-filter: blur(16px); border-radius: 50px;
+            border: 1px solid rgba(0, 214, 143, 0.12); box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2); }
+        .menu-archivo ul { display: flex; justify-content: center; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+        .menu-archivo .menu-item { font-family: 'Cinzel Decorative', serif; font-size: 0.7rem;
+            color: var(--marfil-antiguo); text-decoration: none; padding: 0.3rem 0; letter-spacing: 2px;
+            transition: all 0.3s ease; position: relative; cursor: pointer; opacity: 0.7; }
+        .menu-archivo .menu-item::after { content: ''; position: absolute; bottom: 0; left: 50%;
+            width: 0; height: 1px; background: var(--verde-ritual); transition: all 0.3s ease;
+            transform: translateX(-50%); }
+        .menu-archivo .menu-item:hover::after { width: 40%; }
+        .menu-archivo .menu-item:hover { color: var(--verde-ritual); opacity: 1; }
+        .menu-archivo .menu-item:last-child { background: rgba(0, 214, 143, 0.05); border-radius: 40px;
+            padding: 0.3rem 1rem; border: 1px solid rgba(0, 214, 143, 0.15); }
+        .menu-archivo .menu-item:last-child::after { display: none; }
+        .menu-archivo .menu-item:last-child:hover { background: rgba(0, 214, 143, 0.1); transform: translateY(-1px); }
+
+        /* ========== MENÚ LATERAL (SOLO MÓVIL) ========== */
+        .menu-lateral-btn { display: none; position: fixed; top: 12px; left: 12px; z-index: 1001;
+            background: rgba(2, 5, 6, 0.6); backdrop-filter: blur(10px); border: 1px solid rgba(0, 214, 143, 0.2);
+            border-radius: 50%; width: 40px; height: 40px; cursor: pointer; transition: all 0.3s ease;
+            align-items: center; justify-content: center; color: var(--verde-ritual); font-size: 1rem; }
+        .menu-lateral { position: fixed; top: 0; left: -260px; width: 240px; height: 100vh;
+            background-image: url('imagenes/logo.png'); background-size: cover; background-position: center;
+            background-repeat: no-repeat; background-color: rgba(0, 0, 0, 0.85); background-blend-mode: overlay;
+            backdrop-filter: blur(8px); border-right: 1px solid rgba(0, 214, 143, 0.12); z-index: 1002;
+            transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1); padding: 1.5rem 1.2rem;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4); }
+        .menu-lateral.open { left: 0; }
+        .menu-lateral-header { display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(0, 214, 143, 0.12); }
+        .menu-lateral-header h3 { font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif;
+            color: var(--verde-ritual); font-size: 1rem; letter-spacing: 2px; opacity: 0.7; }
+        .menu-lateral-close { background: none; border: none; color: var(--gris-encaje); font-size: 0.9rem;
+            cursor: pointer; transition: all 0.3s; }
+        .menu-lateral-close:hover { color: var(--verde-ritual); transform: rotate(90deg); }
+        .menu-lateral ul { list-style: none; padding: 0; }
+        .menu-lateral li { margin: 1rem 0; }
+        .menu-lateral a { color: var(--marfil-antiguo); text-decoration: none; font-family: 'Cinzel Decorative', serif;
+            font-size: 0.85rem; letter-spacing: 2px; transition: all 0.3s ease; display: block; padding: 0.4rem 0;
+            opacity: 0.7; }
+        .menu-lateral a:hover { color: var(--verde-ritual); transform: translateX(5px); opacity: 1; }
+        .menu-lateral .menu-destacado { margin-top: 1.5rem; padding-top: 0.8rem; border-top: 1px solid rgba(0, 214, 143, 0.12); }
+        .menu-lateral .menu-destacado a { background: rgba(0, 214, 143, 0.05); border: 1px solid rgba(0, 214, 143, 0.15);
+            border-radius: 40px; padding: 0.5rem 0.8rem; text-align: center; opacity: 1; }
+        .menu-lateral .menu-destacado a:hover { background: rgba(0, 214, 143, 0.1); color: var(--verde-ritual); transform: translateX(0); }
+        .menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5);
+            z-index: 1000; display: none; backdrop-filter: blur(3px); }
+        .menu-overlay.active { display: block; }
+
+        /* ========== SECCIONES CON IMÁGENES ========== */
+        .expedientes, .culto, .catalogo, .quienes-somos, .agradecimiento {
+            padding: 2rem 1rem;
+            background: transparent;
+        }
+
+        .seccion-imagen {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .seccion-imagen img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        /* ========== BOTÓN RITUAL ========== */
+        .ritual-btn-container {
+            text-align: center;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-ritual {
+            background: linear-gradient(135deg, rgba(0, 214, 143, 0.1), rgba(0, 214, 143, 0.03));
+            border: 1.5px solid rgba(0, 214, 143, 0.5);
+            color: var(--verde-ritual);
+            padding: 14px 62px;
+            font-size: 1.1rem;
+            font-family: 'Cinzel Decorative', serif;
+            font-weight: normal;
+            cursor: pointer;
+            border-radius: 60px;
+            backdrop-filter: blur(6px);
+            letter-spacing: 4px;
+            transition: all 0.4s ease;
+            animation: respirarRitual 3.5s ease-in-out infinite;
+        }
+
+        .btn-ritual:hover {
+            animation: none;
+            transform: scale(1.01);
+            background: linear-gradient(135deg, rgba(0, 214, 143, 0.22), rgba(0, 214, 143, 0.08));
+            border-color: var(--verde-ritual);
+            box-shadow: 0 0 35px rgba(0, 214, 143, 0.6);
+            text-shadow: 0 0 6px rgba(0, 214, 143, 0.5);
+        }
+
+        /* Portal overlay */
+        .portal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(0, 30, 25, 0.4) 0%, rgba(2, 5, 6, 0.98) 100%);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(2px);
+        }
+
+        .portal-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, transparent, rgba(0, 214, 143, 0.02) 20%, transparent 40%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .portal-overlay.active { opacity: 1; pointer-events: all; }
+        .portal-overlay.active::before { opacity: 0.6; animation: nieblaPortal 8s linear infinite; }
+
+        .portal-overlay .portal-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif;
+            font-size: 2rem;
+            color: var(--verde-ritual);
+            text-shadow: 0 0 20px rgba(0, 214, 143, 0.5);
+            opacity: 0;
+            letter-spacing: 6px;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .portal-overlay.active .portal-text {
+            opacity: 1;
+            animation: textoPortal 1.2s ease forwards;
+        }
+
+        /* ========== FAQS ========== */
+        .faqs { position: relative; padding: 4rem 2rem; background-image: url('imagenes/necronomicon.png');
+            background-size: cover; background-position: center; background-attachment: fixed; }
+        .faqs::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 5, 6, 0.9); z-index: 0; }
+        .faqs h2, .faq-item { position: relative; z-index: 1; }
+        .faqs h2 { text-align: center; }
+        .faq-item { margin-bottom: 1rem; border-bottom: 1px solid rgba(0, 214, 143, 0.1); padding-bottom: 0.8rem;
+            max-width: 650px; margin-left: auto; margin-right: auto; }
+        .faq-question { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.95rem;
+            color: var(--verde-ritual); cursor: pointer; transition: all 0.3s; letter-spacing: 1px; opacity: 0.8; }
+        .faq-question:hover { opacity: 1; }
+        .faq-answer { font-family: 'IM Fell English', serif; font-size: 0.9rem; margin-top: 0.5rem;
+            line-height: 1.5; font-style: italic; display: none; opacity: 0.7; }
+
+        /* ========== SPLIT SCREEN CON CARRUSEL (CORREGIDO) ========== */
+        .split-screen { 
+            display: flex; 
+            min-height: auto;  /* CORREGIDO: antes era 100vh */
+            width: 100%; 
+            background: var(--negro-profundo); 
+        }
+        .split-left { 
+            flex: 1; 
+            position: relative; 
+            overflow: hidden; 
+            min-height: 550px;  /* CORREGIDO: altura fija para contener el carrusel */
+        }
+        .fondo-imagen { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background-image: url('imagenes/fondo.png'); 
+            background-size: cover; 
+            background-position: center;
+            filter: brightness(0.3); 
+            z-index: 0; 
+        }
+        .carrusel-contenido { 
+            position: relative; 
+            z-index: 1; 
+            padding: 2rem; 
+            height: 100%;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            background: rgba(2, 5, 6, 0.4); 
+        }
+        .carrusel-titulo { 
+            font-family: 'Cinzel Decorative', serif; 
+            font-size: 1.5rem; 
+            color: var(--verde-ritual);
+            text-align: center; 
+            margin-bottom: 1.2rem; 
+            text-shadow: 0 0 6px var(--verde-glow); 
+            opacity: 0.8; 
+        }
+        .carrusel-container { 
+            position: relative; 
+            width: 100%; 
+            overflow: hidden; 
+            padding: 0 35px; 
+        }
+        .carrusel-track { 
+            display: flex; 
+            gap: 1.5rem; 
+            overflow-x: auto; 
+            scroll-behavior: smooth;
+            scrollbar-width: thin; 
+            padding: 1rem 0.5rem; 
+            cursor: grab; 
+        }
+        .carrusel-track::-webkit-scrollbar { height: 4px; }
+        .carrusel-track::-webkit-scrollbar-track { background: rgba(0, 214, 143, 0.1); border-radius: 4px; }
+        .carrusel-track::-webkit-scrollbar-thumb { background: var(--verde-ritual); border-radius: 4px; opacity: 0.5; }
+        .carrusel-btn { 
+            position: absolute; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            background: rgba(2, 5, 6, 0.7);
+            backdrop-filter: blur(8px); 
+            border: 1px solid rgba(0, 214, 143, 0.25); 
+            border-radius: 50%;
+            width: 38px; 
+            height: 38px; 
+            cursor: pointer; 
+            color: var(--verde-ritual); 
+            font-size: 0.9rem;
+            transition: all 0.3s ease; 
+            z-index: 10; 
+            opacity: 0.7; 
+        }
+        .carrusel-btn:hover { 
+            background: rgba(0, 214, 143, 0.15); 
+            border-color: rgba(0, 214, 143, 0.4);
+            opacity: 1; 
+            transform: translateY(-50%) scale(1.05); 
+        }
+        .carrusel-prev { left: 0; }
+        .carrusel-next { right: 0; }
+        
+        /* CORREGIDO: tarjetas con tamaño fijo que NO se estiran */
+        .tarjeta-genero { 
+            flex: 0 0 240px; 
+            max-width: 240px;  /* NUEVO: evita estiramiento */
+            background: rgba(10, 26, 26, 0.6); 
+            border-radius: 16px;
+            overflow: hidden; 
+            border: 1px solid rgba(0, 214, 143, 0.15); 
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1); 
+        }
+        .tarjeta-genero:hover { 
+            transform: translateY(-4px); 
+            border-color: rgba(0, 214, 143, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
+        }
+        .tarjeta-genero img { 
+            width: 100%; 
+            height: 320px;  /* Tamaño fijo */
+            object-fit: cover; 
+            object-position: center;
+            display: block; 
+            transition: transform 0.6s ease; 
+        }
+        .tarjeta-genero:hover img { transform: scale(1.05); }
+        .tarjeta-placeholder { 
+            width: 100%; 
+            height: 320px;  /* Mismo tamaño que la imagen */
+            background: linear-gradient(135deg, #0a1a1a, #020506);
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            border: 1px solid rgba(0, 214, 143, 0.1); 
+        }
+        .tarjeta-placeholder i { font-size: 2.5rem; color: var(--verde-ritual); opacity: 0.3; }
+        .tarjeta-placeholder span { 
+            font-size: 0.75rem; 
+            color: var(--gris-encaje); 
+            margin-top: 8px;
+            text-align: center; 
+            padding: 0 8px; 
+            font-family: 'Cinzel Decorative', serif; 
+            letter-spacing: 1px; 
+        }
+        .split-right { 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 2rem;
+            background: linear-gradient(135deg, #0a1212, #020506); 
+            position: relative; 
+        }
+        .split-right::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background-image: url('imagenes/fondo.png'); 
+            background-size: cover; 
+            background-position: center;
+            opacity: 0.04; 
+            pointer-events: none; 
+        }
+        .contenido-derecho { 
+            text-align: center; 
+            max-width: 400px; 
+            width: 100%; 
+            z-index: 1; 
+        }
+
+        /* IMAGEN BOLETO - LADO DERECHO DEL CARRUSEL */
+        .imagen-boleto {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 214, 143, 0.2);
+        }
+
+        /* ========== SECCIÓN LOVECRAFT CON IMAGEN DE FONDO ========== */
+        .lovecraft-footer {
+            background-color: #0a1212;
+            background-image: url('imagenes/oscuridad2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-top: 1px solid rgba(0, 214, 143, 0.2);
+            border-bottom: 1px solid rgba(0, 214, 143, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .lovecraft-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 5, 6, 0.7);
+            z-index: -1;
+        }
+
+        .lovecraft-footer .decoracion {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--verde-ritual);
+            font-size: 0.9rem;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .lovecraft-footer .texto {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #D4AF37;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .lovecraft-footer .autor {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.8rem;
+            color: var(--verde-ritual);
+            letter-spacing: 3px;
+            margin-top: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer { background-color: var(--negro-profundo); text-align: center; padding: 2rem 2rem 1.5rem 2rem;
+            border-top: 1px solid rgba(0, 214, 143, 0.1); position: relative; }
+        .footer img { width: 45px; margin-bottom: 0.8rem; transition: all 0.4s ease; position: relative; z-index: 1;
+            filter: drop-shadow(0 0 3px var(--dorado-oculto)); animation: ritualGlow 10s ease-in-out infinite; opacity: 0.6; }
+        .footer p { font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .invocation { font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif; font-size: 0.75rem;
+            font-style: italic; color: var(--gris-encaje); margin: 0.6rem 0; letter-spacing: 2px; opacity: 0.6; }
+        .closing { font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', serif; font-size: 0.7rem;
+            color: var(--verde-ritual); text-transform: uppercase; letter-spacing: 3px; opacity: 0.5; margin-bottom: 1rem; }
+        .social { margin: 1rem 0; display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+        .social a { display: inline-flex; align-items: center; gap: 8px; color: var(--marfil-antiguo);
+            text-decoration: none; padding: 6px 18px; border-radius: 40px; transition: all 0.3s ease;
+            background: rgba(0, 214, 143, 0.04); border: 1px solid rgba(0, 214, 143, 0.12);
+            font-family: 'Poppins', sans-serif; font-size: 0.75rem; opacity: 0.7; }
+        .social a:hover { color: var(--verde-ritual); background: rgba(0, 214, 143, 0.08); opacity: 1; }
+        .footer-links { margin: 0.8rem 0; }
+        .footer-links a { color: var(--gris-encaje); text-decoration: none; font-size: 0.7rem; margin: 0 6px; opacity: 0.5; }
+        .footer-links a:hover { color: var(--verde-ritual); opacity: 1; }
+        .footer-problemas { font-size: 0.6rem; margin-top: 0.8rem; opacity: 0.4; }
+        .footer-copyright { font-size: 0.55rem; margin-top: 0.3rem; opacity: 0.3; }
+
+        /* ========== SECCIÓN JELLYFIN ========== */
+        .jellyfin-section {
+            text-align: center;
+            padding: 1.5rem 1rem 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(0, 214, 143, 0.15);
+        }
+        .jellyfin-text-preservado {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--verde-ritual);
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+        .jellyfin-logo-ceremonial {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        .jellyfin-sello {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            object-fit: contain;
+            opacity: 0.92;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 12px rgba(0, 214, 143, 0.4));
+            border-radius: 8px;
+        }
+        .jellyfin-sello:hover {
+            opacity: 1;
+            filter: drop-shadow(0 0 22px rgba(0, 214, 143, 0.65));
+            transform: scale(1.02);
+        }
+        .jellyfin-nombre {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: var(--verde-ritual);
+            margin: 0.6rem 0 0.3rem 0;
+        }
+        .jellyfin-frase {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 0.8rem;
+            color: var(--verde-ritual);
+            opacity: 0.65;
+            letter-spacing: 0.5px;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        /* ========== CONSOLA DEL GUARDIÁN ========== */
+        .guardian-console {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 380px;
+            max-width: calc(100% - 40px);
+            background: rgba(2, 5, 6, 0.98);
+            backdrop-filter: blur(16px);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 214, 143, 0.3);
+            z-index: 1000;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            box-shadow: 0 0 20px rgba(0, 214, 143, 0.15);
+            transition: all 0.3s ease;
+        }
+        .guardian-console.minimized { width: 280px; }
+        .guardian-console.minimized .guardian-console-body { display: none; }
+        .guardian-console-header {
+            padding: 12px 16px;
+            background: linear-gradient(135deg, rgba(0, 214, 143, 0.1), rgba(0, 214, 143, 0.02));
+            border-bottom: 1px solid rgba(0, 214, 143, 0.2);
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.75rem;
+            color: var(--verde-ritual);
+            letter-spacing: 1px;
+        }
+        .guardian-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .guardian-status-led {
+            width: 8px;
+            height: 8px;
+            background: var(--verde-ritual);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+            box-shadow: 0 0 5px var(--verde-ritual);
+        }
+        .guardian-console-body {
+            display: flex;
+            flex-direction: column;
+            height: 420px;
+        }
+        .guardian-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.75rem;
+        }
+        .guardian-message {
+            display: flex;
+            flex-direction: column;
+            max-width: 90%;
+        }
+        .guardian-message.system { align-items: flex-start; }
+        .guardian-message.user { align-items: flex-end; }
+        .guardian-message-header {
+            font-size: 0.6rem;
+            color: var(--gris-encaje);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .guardian-message-content {
+            padding: 8px 12px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+        .guardian-message.system .guardian-message-content {
+            background: rgba(0, 214, 143, 0.06);
+            border-left: 2px solid var(--verde-ritual);
+            color: var(--marfil-antiguo);
+        }
+        .guardian-message.user .guardian-message-content {
+            background: rgba(0, 214, 143, 0.12);
+            border-right: 2px solid var(--verde-ritual);
+            color: var(--verde-ritual);
+        }
+        .guardian-typing {
+            background: rgba(0, 214, 143, 0.06);
+            border-left: 2px solid var(--verde-ritual);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            color: var(--verde-ritual);
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .guardian-input-area {
+            display: flex;
+            padding: 12px;
+            border-top: 1px solid rgba(0, 214, 143, 0.1);
+            gap: 8px;
+            background: rgba(2, 5, 6, 0.8);
+        }
+        .guardian-input {
+            flex: 1;
+            background: rgba(0, 214, 143, 0.05);
+            border: 1px solid rgba(0, 214, 143, 0.2);
+            border-radius: 20px;
+            padding: 8px 14px;
+            color: var(--verde-ritual);
+            font-family: 'Courier New', 'Fira Code', monospace;
+            font-size: 0.7rem;
+            outline: none;
+        }
+        .guardian-input:focus {
+            border-color: rgba(0, 214, 143, 0.5);
+            background: rgba(0, 214, 143, 0.08);
+        }
+        .guardian-send {
+            background: rgba(0, 214, 143, 0.1);
+            border: 1px solid rgba(0, 214, 143, 0.25);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-ritual);
+            font-size: 0.8rem;
+        }
+        .guardian-send:hover {
+            background: rgba(0, 214, 143, 0.2);
+            transform: scale(1.05);
+        }
+        .guardian-whatsapp {
+            display: flex;
+            justify-content: center;
+            padding: 8px 12px;
+            border-top: 1px solid rgba(0, 214, 143, 0.1);
+            gap: 8px;
+        }
+        .guardian-whatsapp-btn {
+            background: rgba(37, 211, 102, 0.15);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            border-radius: 20px;
+            padding: 6px 12px;
+            color: #25D366;
+            font-size: 0.65rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .guardian-whatsapp-btn:hover {
+            background: rgba(37, 211, 102, 0.25);
+            transform: scale(1.02);
+        }
+
+        /* ========== MEDIA QUERIES CORREGIDAS ========== */
+        @media (max-width: 768px) {
+            .imagen-boleto { max-width: 280px; }
+            .lovecraft-footer .texto { font-size: 1rem; }
+            .lovecraft-footer .decoracion { font-size: 0.7rem; gap: 0.6rem; }
+            .lovecraft-footer .autor { font-size: 0.65rem; }
+            .lovecraft-footer { padding: 1.5rem 1rem; }
+            .jellyfin-sello { max-width: 340px; }
+            .jellyfin-text-preservado { font-size: 0.65rem; }
+            .jellyfin-nombre { font-size: 0.95rem; }
+            .jellyfin-frase { font-size: 0.72rem; }
+            .expedientes, .culto, .catalogo, .quienes-somos, .agradecimiento { padding: 1.5rem 0.5rem; }
+            .seccion-imagen img { width: 95%; }
+            
+            /* CORREGIDO: estilos responsive del carrusel */
+            .split-screen { 
+                flex-direction: column; 
+                min-height: auto;
+            }
+            .split-left { 
+                min-height: 480px;  /* Altura adecuada para móvil */
+            }
+            .tarjeta-genero { 
+                flex: 0 0 180px; 
+                max-width: 180px;  /* Límite en móvil */
+            }
+            .tarjeta-genero img, 
+            .tarjeta-placeholder { 
+                height: 260px;  /* Altura reducida para móvil */
+            }
+            .carrusel-contenido { 
+                padding: 1rem;
+            }
+            .carrusel-titulo { 
+                font-size: 1.2rem;
+                margin-bottom: 0.8rem;
+            }
+            .carrusel-container { 
+                padding: 0 30px;
+            }
+            .carrusel-btn { 
+                width: 32px; 
+                height: 32px; 
+                font-size: 0.75rem;
+                background: rgba(2, 5, 6, 0.8);
+            }
+            .carrusel-track { 
+                gap: 1rem;
+                padding: 0.5rem 0;
+            }
+            
+            .menu-archivo { display: none; }
+            .menu-lateral-btn { display: flex; }
+            .hero-actions { flex-direction: column; align-items: center; gap: 0.6rem; }
+            .guardian-console { width: 320px; right: 10px; bottom: 10px; }
+            .guardian-console.minimized { width: 260px; }
+            .guardian-console-body { height: 380px; }
+            h2 { font-size: 1.6rem; }
+            .btn-ritual { padding: 10px 28px; font-size: 0.9rem; letter-spacing: 3px; }
+            .portal-overlay .portal-text { font-size: 1.2rem; white-space: normal; width: 80%; letter-spacing: 3px; text-align: center; }
+        }
+        @media (min-width: 769px) { 
+            .menu-lateral-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ LATERAL (SOLO MÓVIL) -->
+    <div class="menu-lateral-btn" id="menuLateralBtn"><i class="fas fa-book-open"></i></div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="menu-lateral" id="menuLateral">
+        <div class="menu-lateral-header"><h3>🜁 ARCHIVO</h3><button class="menu-lateral-close" id="menuLateralClose"><i class="fas fa-times"></i></button></div>
+        <ul>
+            <li><a href="#expedientes">📁 EXPEDIENTES</a></li>
+            <li><a href="#split-screen">🔪 ARCHIVO TERROR</a></li>
+            <li><a href="#culto">🧿 EL CULTO</a></li>
+            <li><a href="#faqs">❓ FAQ</a></li>
+            <li><a href="peticiones.html">📦 CAJA DE PETICIONES</a></li>
+            <li class="menu-destacado"><a href="suscripcion.html">🜁 INICIAR RITUAL</a></li>
+        </ul>
+    </div>
+
+    <!-- MENÚ FLOTANTE -->
+    <div class="floating-menu">
+        <button class="menu-button" id="menuButton"><i class="fas fa-skull"></i></button>
+        <div class="menu-content" id="menuContent">
+            <div class="menu-item"><i class="fas fa-signal"></i> <span id="menuConexionesCount">47</span> CONEXIONES</div>
+            <div class="menu-item"><i class="fas fa-circle"></i> <span id="menuPortalStatusText">Portal Estable</span></div>
+            <div class="menu-divider"></div>
+            <div class="menu-item" id="soundMainMobile"><i class="fas fa-volume-up"></i> <span id="soundMainText">INVOCAR AMBIENTE</span></div>
+            <div class="menu-item" id="soundTrackMobile"><i class="fas fa-water"></i> <span id="soundTrackText">CAMBIAR A OLAS</span></div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="fog-layer"></div><div class="fog-layer"></div>
+        <div class="water-glow"></div>
+        <div class="wave-layer"></div><div class="wave-layer"></div>
+        <div class="dagon-glow"></div>
+        <div class="lightning" id="lightning"></div>
+        <div class="ritual-symbol-hero"></div>
+        <div class="hero-content" id="heroContent">
+            <p class="brand-sub">ARCHIVO MTE</p>
+            <h1>El horror no se olvida.<br><span>Se preserva.</span></h1>
+            <button class="btn-cortina" id="btnCortina">🜁 CERRAR EL PORTAL</button>
+            <div class="invite-touch">🌊 toca para invocar</div>
+            <div class="hero-actions">
+                <a href="#expedientes" class="btn btn-primary">🎬 ACCEDER AL RITUAL</a>
+                <a href="#faqs" class="btn btn-secondary">📖 CONOCER EL ARCHIVO</a>
+            </div>
+            <div class="trust-badge">
+                <span><i class="fas fa-lock"></i> Sin letras chiquitas</span>
+                <span><i class="fas fa-calendar-alt"></i> Sin renovaciones automáticas</span>
+                <span><i class="fas fa-headset"></i> Una hermandad, no un algoritmo</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÚ HORIZONTAL (SOLO DESKTOP) -->
+    <nav class="menu-archivo">
+        <ul>
+            <li><a href="#expedientes" class="menu-item">📁 EXPEDIENTES</a></li>
+            <li><a href="#split-screen" class="menu-item">🔪 ARCHIVO TERROR</a></li>
+            <li><a href="#culto" class="menu-item">🧿 EL CULTO</a></li>
+            <li><a href="#faqs" class="menu-item">❓ FAQ</a></li>
+            <li><a href="peticiones.html" class="menu-item">📦 CAJA DE PETICIONES</a></li>
+            <li><a href="suscripcion.html" class="menu-item">🜁 INICIAR RITUAL</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== EXPEDIENTES ========== -->
+    <section class="expedientes" id="expedientes">
+        <div class="seccion-imagen">
+            <img src="imagenes/el_archivo_prohibido2.png" alt="EL ARCHIVO PROHIBIDO">
+        </div>
+    </section>
+
+    <!-- ========== SPLIT SCREEN CON CARRUSEL ========== -->
+    <section class="split-screen" id="split-screen">
+        <div class="split-left">
+            <div class="fondo-imagen"></div>
+            <div class="carrusel-contenido">
+                <h2 class="carrusel-titulo">🔪 GÉNEROS DEL TERROR</h2>
+                <div class="carrusel-container">
+                    <button class="carrusel-btn carrusel-prev" id="carruselPrev">❮</button>
+                    <div class="carrusel-track" id="carruselTrack"></div>
+                    <button class="carrusel-btn carrusel-next" id="carruselNext">❯</button>
+                </div>
+            </div>
+        </div>
+        <div class="split-right">
+            <div class="contenido-derecho">
+                <img src="imagenes/boleto2.png" alt="Boleto Archivo MTE" class="imagen-boleto">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CITA DE CIERRE ========== -->
+    <div class="lovecraft-footer">
+        <div class="decoracion"><span>🜁</span> <span>🌊</span> <span>~~~~~~</span> <span>🌊</span> <span>🜁</span></div>
+        <div class="texto">"El miedo más antiguo y más intenso de la humanidad<br>es el miedo a lo desconocido."</div>
+        <div class="autor">— H. P. Lovecraft</div>
+        <div class="decoracion"><span>🜁</span> <span>🌊</span> <span>~~~~~~</span> <span>🌊</span> <span>🜁</span></div>
+    </div>
+
+    <!-- ========== CULTO ========== -->
+    <section class="culto" id="culto">
+        <div class="seccion-imagen">
+            <img src="imagenes/el_culto_del_archivo2.png" alt="EL CULTO DEL ARCHIVO">
+        </div>
+    </section>
+
+    <!-- ========== CATÁLOGO ========== -->
+    <section class="catalogo">
+        <div class="seccion-imagen">
+            <img src="imagenes/un_catalogo_con_intencion.png" alt="UN CATÁLOGO CON INTENCIÓN">
+        </div>
+    </section>
+
+    <!-- ========== FAQS ========== -->
+    <section class="faqs" id="faqs">
+        <h2>EL RITUAL DEL ACCESO</h2>
+        <div class="faq-item"><div class="faq-question">🐙 ¿CÓMO ACCEDO AL ARCHIVO?</div><div class="faq-answer">Completas el ritual de registro, eliges tu nivel de acceso y la ofrenda. Sin contratos eternos.</div></div>
+        <div class="faq-item"><div class="faq-question">🌊 ¿QUÉ PASA SI EL PORTAL FALLA?</div><div class="faq-answer">Nos invocas por WhatsApp o Telegram. Respondemos humanos, no bots.</div></div>
+        <div class="faq-item"><div class="faq-question">👁️ ¿PUEDO IRME CUANDO QUIERA?</div><div class="faq-answer">Sí. Sin renovaciones automáticas. Sin preguntas. Sin culpa.</div></div>
+        <div class="faq-item"><div class="faq-question">🔯 ¿QUÉ OFRECEN LOS ANTIGUOS?</div><div class="faq-answer">Horror cósmico sin censura. Clásicos y joyas modernas. Sin publicidad.</div></div>
+    </section>
+
+    <!-- ========== QUIÉNES SOMOS ========== -->
+    <section class="quienes-somos">
+        <div class="seccion-imagen">
+            <img src="imagenes/detras_del_archivo.png" alt="DETRÁS DEL ARCHIVO">
+        </div>
+    </section>
+
+    <!-- ========== AGRADECIMIENTO CON BOTÓN RITUAL ========== -->
+    <section class="agradecimiento">
+        <div class="seccion-imagen">
+            <img src="imagenes/si_el_horror_es_tu_refugio.png" alt="SI EL HORROR ES TU REFUGIO">
+        </div>
+        
+        <div class="ritual-btn-container" style="margin-top: -110px; margin-left: 85px;">
+            <button id="btnRitual" class="btn-ritual">🜁 INICIAR EL RITUAL</button>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <img loading="lazy" src="imagenes/simbolo-dagon.png" alt="Símbolo de Dagon">
+        <p>ARCHIVO MTE</p>
+        <div class="invocation">"El que entra al Archivo, jamás sale igual."</div>
+        <div class="closing">DESDE LAS PROFUNDIDADES PARA TI</div>
+        
+        <div class="social">
+            <a href="https://wa.me/5215541136650?text=Hola%20quisiera%20información" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="https://t.me/Innsmouth_Comunidad/7" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+            <a href="mailto:terrorvintage2026@gmail.com"><i class="fas fa-envelope"></i> Enviar correo</a>
+        </div>
+        
+        <div class="footer-links">
+            <a href="#">Aviso de privacidad</a> | 
+            <a href="#">Términos del culto</a>
+        </div>
+        
+        <div class="jellyfin-section">
+            <div class="jellyfin-text-preservado">EL ARCHIVO ES PRESERVADO MEDIANTE</div>
+            <div class="jellyfin-logo-ceremonial">
+                <img src="imagenes/logo 2.png" alt="Sello del sistema que preserva el Archivo MTE" class="jellyfin-sello">
+            </div>
+            <div class="jellyfin-nombre">Jellyfin</div>
+            <div class="jellyfin-frase">Preservando las memorias prohibidas de ARCHIVO MTE</div>
+        </div>
+        
+        <p class="footer-problemas">¿Problemas? Escríbenos. Respondemos como personas.</p>
+        <p class="footer-copyright">© 2025 Archivo MTE - Horror sin límites</p>
+    </footer>
+
+    <!-- ========== CONSOLA DEL GUARDIÁN ========== -->
+    <div class="guardian-console minimized" id="guardianConsole">
+        <div class="guardian-console-header" id="guardianConsoleHeader">
+            <div class="guardian-status">
+                <div class="guardian-status-led"></div>
+                <span>🜁 GUARDIÁN DEL ARCHIVO</span>
+            </div>
+            <i class="fas fa-chevron-down" id="toggleGuardian"></i>
+        </div>
+        <div class="guardian-console-body">
+            <div class="guardian-messages" id="guardianMessages">
+                <div class="guardian-message system">
+                    <div class="guardian-message-header">[SISTEMA] — ACTIVACIÓN</div>
+                    <div class="guardian-message-content">🌊 *GUARDIÁN DEL ARCHIVO MTE* 🌊<br><br>👁️ Señal registrada. El Archivo te reconoce.<br><br>No soy un bot corporativo. Soy la interfaz que custodia este lugar.<br><br>¿Qué deseas saber, viajero del abismo?</div>
+                </div>
+            </div>
+            <div class="guardian-input-area">
+                <input type="text" class="guardian-input" id="guardianInput" placeholder=">_ Consulta al Archivo...">
+                <button class="guardian-send" id="guardianSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="guardian-whatsapp">
+                <a href="https://wa.me/5215541136650?text=Hola%20quisiera%20información%20del%20Archivo%20MTE" target="_blank" class="guardian-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> ⚠️ ¿NECESITAS UN HUMANO? ESCRIBENOS
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const isMobile = window.innerWidth < 768;
+            if (isMobile) document.body.classList.add('mobile-optimized');
+            window.addEventListener('error', (e) => console.error('Error:', e.message));
+
+            // MENÚ LATERAL
+            const menuLateralBtn = document.getElementById('menuLateralBtn');
+            const menuLateral = document.getElementById('menuLateral');
+            const menuLateralClose = document.getElementById('menuLateralClose');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            function openMenu() { menuLateral.classList.add('open'); menuOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            function closeMenu() { menuLateral.classList.remove('open'); menuOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+            
+            if (menuLateralBtn) menuLateralBtn.addEventListener('click', openMenu);
+            if (menuLateralClose) menuLateralClose.addEventListener('click', closeMenu);
+            if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuLateral && menuLateral.classList.contains('open')) closeMenu(); });
+
+            // MENÚ FLOTANTE
+            const menuButton = document.getElementById('menuButton');
+            const menuContent = document.getElementById('menuContent');
+            let menuAbierto = false;
+            menuContent.style.display = 'none';
+            
+            if (menuButton) {
+                menuButton.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    menuAbierto = !menuAbierto;
+                    menuContent.style.display = menuAbierto ? 'flex' : 'none';
+                });
+            }
+            document.addEventListener('click', (e) => {
+                if (menuAbierto && !menuButton.contains(e.target) && !menuContent.contains(e.target)) {
+                    menuAbierto = false;
+                    menuContent.style.display = 'none';
+                }
+            });
+
+            // ESTADO DEL PORTAL
+            const estadosPortal = ['estable', 'inestable', 'agitado'];
+            const estadoTexto = { estable: 'Portal Estable', inestable: 'Mareas inestables', agitado: 'Profundidades agitadas' };
+            let estadoActual = 0;
+            setInterval(() => {
+                estadoActual = (estadoActual + 1) % estadosPortal.length;
+                const portalStatusText = document.getElementById('menuPortalStatusText');
+                if (portalStatusText) portalStatusText.textContent = estadoTexto[estadosPortal[estadoActual]];
+            }, 35000);
+
+            // CONTADOR DE CONEXIONES
+            let conexionesActuales = 47;
+            function updateConexiones() {
+                const cambio = Math.floor(Math.random() * 5) - 2;
+                let nuevoValor = conexionesActuales + cambio;
+                if (nuevoValor < 30) nuevoValor = 30;
+                if (nuevoValor > 99) nuevoValor = 99;
+                conexionesActuales = nuevoValor;
+                const conexionesSpan = document.getElementById('menuConexionesCount');
+                if (conexionesSpan) conexionesSpan.textContent = conexionesActuales;
+            }
+            updateConexiones();
+            setInterval(updateConexiones, 35000);
+
+            // SONIDO AMBIENTAL
+            let audioContext = null;
+            let soundEnabled = false;
+            let currentTrack = 'olas';
+            let activeSource = null;
+            let activeGain = null;
+
+            function initAudio() { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)(); }
+            function stopCurrentSound() {
+                if (activeSource) { try { activeSource.stop(); } catch(e) {} activeSource = null; }
+                if (activeGain) { try { activeGain.disconnect(); } catch(e) {} activeGain = null; }
+            }
+            function playOlas() {
+                if (!audioContext) return;
+                stopCurrentSound();
+                activeGain = audioContext.createGain();
+                activeGain.gain.value = 0.1;
+                activeGain.connect(audioContext.destination);
+                const bufferSize = 4096;
+                const noiseNode = audioContext.createScriptProcessor(bufferSize, 1, 1);
+                noiseNode.onaudioprocess = function(e) {
+                    const output = e.outputBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) output[i] = (Math.random() * 2 - 1) * 0.2;
+                };
+                noiseNode.connect(activeGain);
+                activeSource = { stop: () => noiseNode.disconnect() };
+            }
+            function playProfundo() {
+                if (!audioContext) return;
+                stopCurrentSound();
+                activeGain = audioContext.createGain();
+                activeGain.gain.value = 0.12;
+                activeGain.connect(audioContext.destination);
+                const osc = audioContext.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = 55;
+                osc.connect(activeGain);
+                osc.start();
+                activeSource = osc;
+            }
+            function updateSoundUI() {
+                const soundMainText = document.getElementById('soundMainText');
+                const soundTrackText = document.getElementById('soundTrackText');
+                if (soundMainText) soundMainText.textContent = soundEnabled ? 'AMBIENTE ACTIVO' : 'INVOCAR AMBIENTE';
+                if (soundTrackText) soundTrackText.textContent = currentTrack === 'olas' ? 'CAMBIAR A PROFUNDO' : 'CAMBIAR A OLAS';
+            }
+            function setActiveSound(track) {
+                currentTrack = track;
+                if (soundEnabled && audioContext) {
+                    if (track === 'olas') playOlas();
+                    else playProfundo();
+                }
+                updateSoundUI();
+            }
+            const soundMainMobile = document.getElementById('soundMainMobile');
+            const soundTrackMobile = document.getElementById('soundTrackMobile');
+            
+            if (soundMainMobile) {
+                soundMainMobile.addEventListener('click', () => {
+                    if (!soundEnabled) {
+                        initAudio();
+                        if (audioContext) {
+                            audioContext.resume().then(() => { soundEnabled = true; setActiveSound(currentTrack); updateSoundUI(); }).catch(e => console.log('Audio no permitido'));
+                        }
+                    } else { soundEnabled = false; stopCurrentSound(); updateSoundUI(); }
+                });
+            }
+            if (soundTrackMobile) soundTrackMobile.addEventListener('click', () => { setActiveSound(currentTrack === 'olas' ? 'profundo' : 'olas'); });
+            updateSoundUI();
+
+            // LIGHTNING
+            const lightning = document.getElementById('lightning');
+            if (lightning) {
+                function randomLightning() {
+                    const interval = Math.random() * 35000 + 25000;
+                    setTimeout(() => {
+                        lightning.style.opacity = '0.6';
+                        setTimeout(() => { lightning.style.opacity = '0'; }, 80);
+                        setTimeout(() => {
+                            lightning.style.opacity = '0.3';
+                            setTimeout(() => { lightning.style.opacity = '0'; }, 50);
+                        }, 200);
+                        randomLightning();
+                    }, interval);
+                }
+                randomLightning();
+            }
+
+            // BOTÓN CORTINA
+            const heroContent = document.getElementById('heroContent');
+            const btnCortina = document.getElementById('btnCortina');
+            let cuadroCerrado = localStorage.getItem('portalCerrado') === 'true';
+            function actualizarPortal() {
+                if (!heroContent || !btnCortina) return;
+                if (cuadroCerrado) { 
+                    heroContent.classList.add('cerrado'); 
+                    btnCortina.innerHTML = '🜂 ABRIR EL PORTAL'; 
+                } else { 
+                    heroContent.classList.remove('cerrado'); 
+                    btnCortina.innerHTML = '🜁 CERRAR EL PORTAL'; 
+                }
+                localStorage.setItem('portalCerrado', cuadroCerrado);
+            }
+            actualizarPortal();
+            if (btnCortina) btnCortina.addEventListener('click', () => { cuadroCerrado = !cuadroCerrado; actualizarPortal(); });
+            
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                if (!cuadroCerrado && window.scrollY > 100) { cuadroCerrado = true; actualizarPortal(); clearTimeout(scrollTimeout); scrollTimeout = setTimeout(() => {}, 100); }
+            });
+
+            // FAQ ACORDEÓN
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const currentAnswer = question.nextElementSibling;
+                    const isOpen = currentAnswer && currentAnswer.style.display === 'block';
+                    document.querySelectorAll('.faq-answer').forEach(answer => answer.style.display = 'none');
+                    if (currentAnswer && !isOpen) currentAnswer.style.display = 'block';
+                });
+            });
+
+            // NIEBLA DINÁMICA
+            const fogLayers = document.querySelectorAll('.fog-layer');
+            if (fogLayers.length > 0) {
+                document.addEventListener('mousemove', (e) => {
+                    const x = (e.clientX / window.innerWidth) - 0.5;
+                    const y = (e.clientY / window.innerHeight) - 0.5;
+                    fogLayers.forEach((layer, index) => { const speed = 12 + index * 6; layer.style.transform = `translateX(${x * speed}px) translateY(${y * speed}px)`; });
+                });
+            }
+
+            // CARRUSEL
+            const rutaBase = 'imagenes/Generos/';
+            const generosTerror = [
+                "Zombis", "Vampiros", "Terror Tecnologico", "Terror psicologico Suspense",
+                "Terror Navideno", "Terror Mexicano", "Terror Marino", "Terror historico",
+                "Terror espacial", "Terror en la Lucha Libre", "Terror de supervivencia Aislados",
+                "Terror de Halloween", "Terror de epoca", "Terror Belico", "Terror Asiatico",
+                "Slasher Asesinos", "Psicopatas Crimenes reales", "Metraje encontrado Found Footage",
+                "Malditos Maldiciones", "Leyendas urbanas Folclore", "Horror Gotico Edgar Allan Poe",
+                "Horror experimental Vanguardista", "Horror Cosmico H.P. Lovecraft", "Horror corporal",
+                "Hombres lobo", "Fantasmas", "Extraterrestres Alienigenas", "El Maestro del Terror Stephen King",
+                "Demonios Posesiones", "Criaturas Monstruos", "Comedia de terror Parodia", "Brujeria Magia negra",
+                "Body Horror", "Apocalipsis Ciencia ficcion", "Animacion de Terror"
+            ];
+
+            function cargarImagen(img, genero, placeholder, intento = 0) {
+                const nombreArchivo = encodeURIComponent(genero);
+                const extensiones = ['.png', '.jfif'];
+                const extension = extensiones[intento];
+                img.src = `${rutaBase}${nombreArchivo}${extension}`;
+                img.onload = () => { if (placeholder) placeholder.style.display = 'none'; };
+                img.onerror = () => {
+                    if (intento + 1 < extensiones.length) {
+                        cargarImagen(img, genero, placeholder, intento + 1);
+                    } else {
+                        img.style.display = 'none';
+                        if (placeholder) {
+                            placeholder.style.display = 'flex';
+                            const span = placeholder.querySelector('span');
+                            if (span) span.textContent = genero;
+                        }
+                    }
+                };
+            }
+
+            const track = document.getElementById('carruselTrack');
+            if (track) {
+                track.innerHTML = '';
+                generosTerror.forEach(genero => {
+                    const tarjeta = document.createElement('div');
+                    tarjeta.className = 'tarjeta-genero';
+                    const img = document.createElement('img');
+                    img.alt = genero;
+                    img.loading = 'lazy';
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'tarjeta-placeholder';
+                    placeholder.innerHTML = '<i class="fas fa-skull"></i><span>' + genero + '</span>';
+                    placeholder.style.display = 'none';
+                    cargarImagen(img, genero, placeholder);
+                    tarjeta.appendChild(img);
+                    tarjeta.appendChild(placeholder);
+                    tarjeta.onclick = () => alert(`🔮 Archivo de ${genero}...`);
+                    track.appendChild(tarjeta);
+                });
+            }
+
+            let autoRotateInterval = null;
+            let isAutoRotating = true;
+            let isPausedByHover = false;
+            let isPausedByUser = false;
+            let rotateTimeout = null;
+
+            const carruselContainer = document.querySelector('.carrusel-container');
+            const carruselTrackRotate = document.getElementById('carruselTrack');
+
+            function nextSlide() {
+                if (!carruselTrackRotate) return;
+                const tarjeta = document.querySelector('.tarjeta-genero');
+                if (!tarjeta) return;
+                const tarjetaWidth = tarjeta.offsetWidth;
+                const gap = 24;
+                const scrollAmount = tarjetaWidth + gap;
+                carruselTrackRotate.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+
+            function prevSlide() {
+                if (!carruselTrackRotate) return;
+                const tarjeta = document.querySelector('.tarjeta-genero');
+                if (!tarjeta) return;
+                const tarjetaWidth = tarjeta.offsetWidth;
+                const gap = 24;
+                const scrollAmount = tarjetaWidth + gap;
+                carruselTrackRotate.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            }
+
+            function startAutoRotate() {
+                if (autoRotateInterval) clearInterval(autoRotateInterval);
+                autoRotateInterval = setInterval(() => {
+                    if (isAutoRotating && !isPausedByHover && !isPausedByUser) { nextSlide(); }
+                }, 10000);
+            }
+
+            if (carruselContainer) {
+                carruselContainer.addEventListener('mouseenter', () => { if (isAutoRotating && !isPausedByUser) { isPausedByHover = true; } });
+                carruselContainer.addEventListener('mouseleave', () => { if (isAutoRotating && !isPausedByUser) { isPausedByHover = false; } });
+            }
+
+            function crearBotonPlayPause() {
+                const container = document.querySelector('.carrusel-container');
+                if (!container || document.querySelector('.btn-auto-rotate')) return;
+                const btn = document.createElement('button');
+                btn.className = 'btn-auto-rotate';
+                btn.innerHTML = '⏸';
+                btn.style.cssText = `position: absolute; bottom: 8px; right: 40px; background: rgba(2,5,6,0.5); backdrop-filter: blur(6px); border: 1px solid rgba(0,214,143,0.15); border-radius: 50%; width: 28px; height: 28px; cursor: pointer; color: #00d68f; font-size: 0.7rem; z-index: 15; transition: all 0.3s ease; opacity: 0.5;`;
+                btn.onclick = () => {
+                    if (isPausedByUser) {
+                        isPausedByUser = false; isPausedByHover = false;
+                        btn.innerHTML = '⏸';
+                    } else {
+                        isPausedByUser = true;
+                        btn.innerHTML = '▶';
+                    }
+                };
+                container.appendChild(btn);
+            }
+            startAutoRotate();
+            crearBotonPlayPause();
+
+            const prevBtnRotate = document.getElementById('carruselPrev');
+            const nextBtnRotate = document.getElementById('carruselNext');
+            function pausarPorInteraccionManual() {
+                if (isAutoRotating && !isPausedByUser) {
+                    isPausedByUser = true;
+                    const btn = document.querySelector('.btn-auto-rotate');
+                    if (btn) btn.innerHTML = '▶';
+                    if (rotateTimeout) clearTimeout(rotateTimeout);
+                    rotateTimeout = setTimeout(() => {
+                        if (isAutoRotating && isPausedByUser) {
+                            isPausedByUser = false; isPausedByHover = false;
+                            if (btn) btn.innerHTML = '⏸';
+                        }
+                    }, 20000);
+                }
+            }
+            if (prevBtnRotate) {
+                prevBtnRotate.removeEventListener('click', pausarPorInteraccionManual);
+                prevBtnRotate.addEventListener('click', () => {
+                    prevSlide();
+                    pausarPorInteraccionManual();
+                });
+            }
+            if (nextBtnRotate) {
+                nextBtnRotate.removeEventListener('click', pausarPorInteraccionManual);
+                nextBtnRotate.addEventListener('click', () => {
+                    nextSlide();
+                    pausarPorInteraccionManual();
+                });
+            }
+
+            // ========== BOTÓN RITUAL - PORTAL CON FRASE DE CTHULHU ==========
+            const btnRitual = document.getElementById('btnRitual');
+
+            if (!document.querySelector('.portal-overlay')) {
+                const overlay = document.createElement('div');
+                overlay.className = 'portal-overlay';
+                overlay.innerHTML = '<div class="portal-text">🜁 EL ARCHIVO TE RECIBE 🜁</div>';
+                document.body.appendChild(overlay);
+            }
+            const portalOverlay = document.querySelector('.portal-overlay');
+            let ritualEnProceso = false;
+
+            function activarPortal() {
+                if (ritualEnProceso) return;
+                ritualEnProceso = true;
+                
+                const puedeEfectos = !document.body.classList.contains('mobile-optimized') && 
+                                     window.innerWidth > 768 &&
+                                     !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                
+                if (puedeEfectos && portalOverlay) {
+                    portalOverlay.classList.add('active');
+                    if (btnRitual) {
+                        btnRitual.style.animation = 'none';
+                        btnRitual.style.opacity = '0.7';
+                    }
+                    setTimeout(() => {
+                        portalOverlay.classList.remove('active');
+                        if (btnRitual) {
+                            btnRitual.style.opacity = '1';
+                            btnRitual.style.animation = 'respirarRitual 3.5s ease-in-out infinite';
+                        }
+                        ritualEnProceso = false;
+                    }, 40000);
+                } else {
+                    if (portalOverlay) {
+                        portalOverlay.style.transition = 'none';
+                        portalOverlay.classList.add('active');
+                        portalOverlay.style.opacity = '0.3';
+                        setTimeout(() => {
+                            portalOverlay.classList.remove('active');
+                            portalOverlay.style.opacity = '0';
+                            ritualEnProceso = false;
+                        }, 300);
+                    } else {
+                        ritualEnProceso = false;
+                    }
+                }
+            }
+
+            if (btnRitual) {
+                btnRitual.addEventListener('click', () => {
+                    const portalText = document.querySelector('.portal-overlay .portal-text');
+                    if (portalText) {
+                        portalText.innerHTML = `Ph'nglui mglw'nafh Cthulhu<br>R'lyeh wgah'nagl fhtagn.<br><br>(En su casa de R'lyeh, el muerto Cthulhu espera soñando.)<br><br>— "La llamada de Cthulhu", 1926`;
+                    }
+                    
+                    activarPortal();
+                    
+                    setTimeout(() => {
+                        window.location.href = 'acceso.html';
+                    }, 40000);
+                });
+            }
+
+            // CONSOLA DEL GUARDIÁN
+            const guardianConsole = document.getElementById('guardianConsole');
+            const toggleGuardian = document.getElementById('toggleGuardian');
+            const guardianMessages = document.getElementById('guardianMessages');
+            const guardianInput = document.getElementById('guardianInput');
+            const guardianSend = document.getElementById('guardianSend');
+
+            if (toggleGuardian && guardianConsole) {
+                toggleGuardian.addEventListener('click', () => {
+                    guardianConsole.classList.toggle('minimized');
+                });
+            }
+
+            let nombreVisitante = localStorage.getItem('visitante_nombre') || '';
+            let esperandoRespuesta = false;
+
+            function sanitizar(texto) {
+                return texto.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            function addMessage(text, isUser = false) {
+                if (!guardianMessages) return;
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `guardian-message ${isUser ? 'user' : 'system'}`;
+                const timestamp = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+                messageDiv.innerHTML = `
+                    <div class="guardian-message-header">${isUser ? '[TÚ] — ' + timestamp : '[GUARDIÁN] — ' + timestamp}</div>
+                    <div class="guardian-message-content">${sanitizar(text).replace(/\*([^*]+)\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}</div>
+                `;
+                guardianMessages.appendChild(messageDiv);
+                guardianMessages.scrollTop = guardianMessages.scrollHeight;
+            }
+
+            function showTyping() {
+                if (!guardianMessages) return;
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'guardian-typing';
+                typingDiv.id = 'guardianTyping';
+                typingDiv.innerHTML = '<span>▒</span> El Guardián consulta los pergaminos... <span>▒</span>';
+                guardianMessages.appendChild(typingDiv);
+                guardianMessages.scrollTop = guardianMessages.scrollHeight;
+            }
+
+            function hideTyping() {
+                const typing = document.getElementById('guardianTyping');
+                if (typing) typing.remove();
+            }
+
+            function getRespuestaInteligente(userInput) {
+                const input = userInput.toLowerCase().trim();
+                
+                const nombreMatch = input.match(/me llamo (\w+)|soy (\w+)|mi nombre es (\w+)/i);
+                if (nombreMatch) {
+                    const nombre = nombreMatch[1] || nombreMatch[2] || nombreMatch[3];
+                    if (nombre && nombre.length > 2) {
+                        nombreVisitante = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+                        localStorage.setItem('visitante_nombre', nombreVisitante);
+                        return `🜁 *El Guardián registra tu nombre, ${nombreVisitante}.* 🜁\n\n🗣️ El Archivo ahora te reconoce, iniciado.\n\n¿Qué desea saber la carne? ¿Planes, catálogo o acceso al Archivo?`;
+                    }
+                }
+
+                if (input.match(/\b(hola|buenas|saludos|qué tal|hey|oye|salve)\b/i)) {
+                    if (nombreVisitante) {
+                        return `🌊 *El Guardián emerge desde las profundidades...* 🌊\n\n👁️ Bienvenido de vuelta, *${nombreVisitante}*.\n\nEl Archivo te ha extrañado. ¿Qué buscas en estas profundidades?\n\n▸ ¿Planes?\n▸ ¿Catálogo?\n▸ ¿Ayuda?`;
+                    }
+                    return `🌊 *El Guardián emerge desde las profundidades...* 🌊\n\n👁️ El Archivo abre sus ojos para ti.\n\nPuedo guiarte en:\n▸ *Planes y precios*\n▸ *Catálogo de horror*\n▸ *Acceso al Archivo*\n▸ *Contacto humano*\n\n¿Qué deseas saber, viajero?`;
+                }
+
+                if (input.match(/\b(adiós|chao|nos vemos|hasta luego|salir|cerrar|me voy|hasta pronto)\b/i)) {
+                    if (nombreVisitante) {
+                        return `🜁 *Que Dagon guíe tus pasos, ${nombreVisitante}.* 🜁\n\n🌊 El portal quedará abierto para cuando regreses.\n\n🐙 Las profundidades te recordarán.`;
+                    }
+                    return `🜁 *Que Dagon guíe tus pasos...* 🜁\n\n🌊 El portal quedará abierto para cuando regreses.\n\n🐙 Las profundidades te recordarán.`;
+                }
+
+                if (input.match(/\b(plan|precio|costo|cuánto|pagar|cuesta|tarifa|monto|dólar|peso|precios|planes|suscripción|membersía)\b/i)) {
+                    return `📜 *LOS NIVELES DEL ARCHIVO* 📜\n\n┌─────────────────────────────────────┐\n│ 🐙 *OBSERVADOR*                      │\n│    $60 MXN / 15 días                 │\n├─────────────────────────────────────┤\n│ 📜 *INICIADO*                        │\n│    $120 MXN / 60 días                │\n├─────────────────────────────────────┤\n│ 🔱 *ARCHIVO COMPLETO*                │\n│    $190 MXN / 90 días                │\n└─────────────────────────────────────┘\n\n✨ *Sin renovación automática*\n💳 *Pago seguro vía PayPal o Gumroad*\n\n¿Te interesa algún nivel, iniciado?`;
+                }
+
+                if (input.match(/\b(método|pago|paypal|gumroad|como pago|tarjeta|transferencia|tarjeta de crédito)\b/i)) {
+                    return `💳 *EL RITUAL DE OFRENDA* 💳\n\n🟡 *PayPal*: Pago seguro con tarjeta o saldo\n🟢 *Gumroad*: Ideal para plataformas externas\n\n🔐 *Ambos métodos son 100% seguros.*\n⚡ *El acceso es INMEDIATO.*\n\n¿Necesitas el enlace para completar tu ofrenda?`;
+                }
+
+                if (input.match(/\b(soporte|ayuda|problema|error|falla|contacto|whatsapp|telegram|humano|persona|asistencia)\b/i)) {
+                    return `🛠️ *INVOCA A LOS ANTIGUOS* 🛠️\n\n⚠️ *¿NECESITAS HABLAR CON UN HUMANO?*\n\n📱 *WhatsApp*: +52 55 4113 6650\n📨 *Telegram*: @Innsmouth_Comunidad\n📧 *Correo*: terrorvintage2026@gmail.com\n\n👥 *Respondemos en menos de 24 horas.*\n🤝 *Y somos humanos, no bots.*\n\n🔻 *Usa el botón verde de WhatsApp abajo para contactarnos directamente.* 🔻`;
+                }
+
+                if (input.match(/\b(catálogo|contenido|película|serie|qué hay|horror|terror|qué ofrecen|peliculas|qué contiene|tiene)\b/i)) {
+                    return `🎬 *EL ARCHIVO PROHIBIDO* 🎬\n\n┌─────────────────────────────────────┐\n│ 🐙 Clásicos de Lovecraft            │\n│ 🌊 Terror cósmico moderno            │\n│ 📜 Películas malditas                │\n│ 🔮 Transmisiones especiales          │\n│ 👁️ Body horror                      │\n│ 🔪 Slasher clásico y contemporáneo   │\n└─────────────────────────────────────┘\n\n*Sin publicidad. Sin censura. Solo el abismo.*\n\n¿Quieres que te recomiende algo según tu género favorito?`;
+                }
+
+                if (input.match(/\b(cancelar|baja|salirme|darme de baja|terminar|dejar|renovar|acceso|suscripción|darme de baja)\b/i)) {
+                    return `🔓 *LA PUERTA SIEMPRE ESTÁ ABIERTA* 🔓\n\n🚪 No hay pactos eternos.\n👋 Puedes marcharte cuando desees.\n\n✨ *No hay renovaciones automáticas* ✨\n💰 *Ni cargos sorpresa.*\n\n🌊 *Cuando quieras regresar, el Archivo te recibirá de nuevo.*\n\n¿Necesitas ayuda con algo más antes de irte?`;
+                }
+
+                if (input.match(/\b(quienes|quiénes|nosotros|archivo|qué es esto|que es innsmouth|culto|qué es el culto|que es el archivo|qué es mte)\b/i)) {
+                    return `🧿 *EL CULTO DE INNSMOUTH* 🧿\n\n🏛️ *No somos una plataforma de streaming.*\n📚 Somos un *archivo vivo* de horror cósmico.\n\n🔱 *Pagas, ves y decides cuándo seguir.*\n⚡ Sin ataduras. Sin renovaciones automáticas.\n\n🌊 *Desde las profundidades, para tus ojos.*\n\n¿Te gustaría conocer nuestros planes de acceso?`;
+                }
+
+                return `🌊 *EL GUARDIÁN REFLEXIONA...* 🌊\n\n👁️ No logro descifrar tu invocación, iniciado.\n\n📋 *Puedo ayudarte con:*\n\n▸ 📜 *Planes y precios* - Escribe "precios"\n▸ 💳 *Métodos de pago* - Escribe "pago"\n▸ 🎬 *Catálogo de horror* - Escribe "catálogo"\n▸ 🔓 *Cancelar acceso* - Escribe "cancelar"\n▸ 🛠️ *Soporte humano* - Escribe "ayuda"\n\n🌊 *¿Qué deseas saber, viajero del abismo?*`;
+            }
+
+            async function sendUserMessage() {
+                if (esperandoRespuesta || !guardianInput) return;
+                const message = guardianInput.value.trim();
+                if (message === '') return;
+                
+                esperandoRespuesta = true;
+                addMessage(message, true);
+                guardianInput.value = '';
+                
+                showTyping();
+                await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 500));
+                
+                const respuesta = getRespuestaInteligente(message);
+                hideTyping();
+                addMessage(respuesta, false);
+                
+                esperandoRespuesta = false;
+            }
+
+            if (guardianSend && guardianInput) {
+                guardianSend.addEventListener('click', sendUserMessage);
+                guardianInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') sendUserMessage();
+                });
+            }
+
+            if (nombreVisitante && guardianMessages) {
+                setTimeout(() => {
+                    addMessage(`🜁 *El Archivo reconoce a ${nombreVisitante}.* 🜁\n\n🌊 Bienvenido de nuevo al Archivo.\n\n¿Qué deseas consultar, iniciado?`, false);
+                }, 1500);
+            }
+        })();
+    </script>
+</body>
+</html>

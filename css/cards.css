@@ -1,0 +1,32 @@
+/* cards.css */
+.card-mte {
+    background: rgba(8, 15, 18, 0.85);
+    backdrop-filter: var(--blur-standard);
+    border: var(--borde-glow);
+    border-radius: var(--radio-card);
+    padding: 2rem;
+    transition: var(--transicion);
+    box-shadow: var(--sombra-card);
+}
+
+.card-mte:hover {
+    border-color: var(--verde-espectral);
+    box-shadow: var(--sombra-glow);
+}
+
+.card-mte-premium {
+    background: rgba(26, 58, 74, 0.75);
+    backdrop-filter: var(--blur-standard);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: var(--radio-card);
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 620px;
+    overflow: hidden;
+}
+
+.card-mte-premium:hover {
+    transform: translateY(-10px);
+    border-color: var(--verde-espectral);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+}
